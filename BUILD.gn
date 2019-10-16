@@ -16,6 +16,13 @@
 import("//build_overrides/build.gni")
 import("//build_overrides/vulkan_tools.gni")
 
+<<<<<<< HEAD   (61fc04 [vulkaninfo] Check VK_EXT_MEMORY_BUDGET_EXTENSION_NAME)
+=======
+# Vulkan-tools isn't ported to Fuchsia yet.
+# TODO(spang): Port mock ICD to Fuchsia.
+assert(!is_fuchsia)
+
+>>>>>>> BRANCH (ea8f6f build: Update glslang version in known-good.json)
 vulkan_undefine_configs = []
 if (is_win) {
   vulkan_undefine_configs += [
