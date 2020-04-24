@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (5a95d6 Fix heap reporting on drivers without VK_EXT_memory_budget)
 /*
  * Copyright (c) 2015-2019 The Khronos Group Inc.
  * Copyright (c) 2015-2019 Valve Corporation
@@ -6516,3 +6517,5 @@ int main(int argc, char **argv) {
 
     return 0;
 }
+=======
+>>>>>>> BRANCH (6d8197 vulkaninfo: dynamically link vulkan on apple)

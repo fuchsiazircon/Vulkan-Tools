@@ -81,9 +81,15 @@ if (!is_android) {
       sources += [ "icd/linux/VkICD_mock_icd.json" ]
       args += [ "$raw_vulkan_icd_dir/linux" ]
     }
+<<<<<<< HEAD   (5a95d6 Fix heap reporting on drivers without VK_EXT_memory_budget)
     if (is_fuchsia) {
       sources += [ "icd/linux/VkICD_mock_icd.json" ]
       args += [ "$raw_vulkan_icd_dir/fuchsia" ]
+=======
+    if (is_mac) {
+      sources += [ "icd/macos/VkICD_mock_icd.json" ]
+      args += [ "$raw_vulkan_icd_dir/macos" ]
+>>>>>>> BRANCH (6d8197 vulkaninfo: dynamically link vulkan on apple)
     }
 
     # The layer JSON files are part of the necessary data deps.
