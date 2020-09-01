@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a44d1fde_a5b001dc",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2020-09-01T17:37:34Z",
+      "side": 1,
+      "message": "Let\u0027s just use `-Wno-conversion`, this file is shared with Chromium.",
+      "revId": "dff2569193ad15eb0423723cf201c1ffee003144",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
