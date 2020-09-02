@@ -16,6 +16,24 @@
       "revId": "dff2569193ad15eb0423723cf201c1ffee003144",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af2a87c_9d8dc752",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-09-02T04:17:12Z",
+      "side": 1,
+      "message": "Now that I think about it, I should have done the same thing with crashpad.",
+      "parentUuid": "a44d1fde_a5b001dc",
+      "revId": "dff2569193ad15eb0423723cf201c1ffee003144",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
