@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90bf51b9_ed2dbdc2",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2020-09-27T04:07:39Z",
+      "side": 1,
+      "message": "What\u0027s the motivation for this change?",
+      "revId": "7e2f9ad3aa592eb2355581366565ba47449ae38e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
