@@ -16,6 +16,24 @@
       "revId": "7e2f9ad3aa592eb2355581366565ba47449ae38e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e8f19a2_82764b6b",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-09-27T04:24:20Z",
+      "side": 1,
+      "message": "The original form does nothing. The cflags on this target (which used to add \"-Wno-conversion\") are applied before the cflags from the default config //build/config:default_warnings (which adds \"-Wconversion\"). Therefore the compilation flags are \"-Wno-conversion -Wconversion\" which is equivalent to \"-Wconversion\".\n\nWhereas with this change, \"-Wno-conversion\" is added _after_ \"-Wconversion\" and therefore takes effect.",
+      "parentUuid": "90bf51b9_ed2dbdc2",
+      "revId": "7e2f9ad3aa592eb2355581366565ba47449ae38e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
