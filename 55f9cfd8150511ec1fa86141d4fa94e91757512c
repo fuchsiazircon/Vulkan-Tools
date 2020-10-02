@@ -16,6 +16,23 @@
       "revId": "55f9cfd8150511ec1fa86141d4fa94e91757512c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85e51e51_914b7517",
+        "filename": "vulkaninfo/vulkaninfo.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-10-02T20:26:57Z",
+      "side": 1,
+      "message": "This file has merge conflict markers in it.",
+      "revId": "55f9cfd8150511ec1fa86141d4fa94e91757512c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
