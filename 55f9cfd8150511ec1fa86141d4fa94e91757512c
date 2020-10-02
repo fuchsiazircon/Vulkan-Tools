@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "361a6d5e_43d9e1a3",
+        "filename": "vulkaninfo/vulkaninfo.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-02T20:23:43Z",
+      "side": 1,
+      "message": "merge issue?",
+      "revId": "55f9cfd8150511ec1fa86141d4fa94e91757512c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
