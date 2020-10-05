@@ -2425,8 +2425,12 @@ static struct FormatRange {
         // Standard formats in Vulkan 1.0
         VK_MAKE_VERSION(1, 0, 0),
         NULL,
-        VK_FORMAT_BEGIN_RANGE,
-        VK_FORMAT_END_RANGE,
+        // The original range delimiters that followed, VK_FORMAT_BEGIN_RANGE
+        // and VK_FORMAT_END_RANGE, have been removed from vulkan_core.h.
+        // As this format range is constrained to Vulkan 1.0, use the direct
+        // tokens corresponding to *BEGIN_RANGE and *END_RANGE instead.
+        VK_FORMAT_UNDEFINED, // previously VK_FORMAT_BEGIN_RANGE
+        VK_FORMAT_ASTC_12x12_SRGB_BLOCK, // previously VK_FORMAT_END_RANGE
     },
     {
         // YCBCR extension, standard in Vulkan 1.1
