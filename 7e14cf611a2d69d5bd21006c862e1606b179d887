@@ -16,6 +16,23 @@
       "revId": "7e14cf611a2d69d5bd21006c862e1606b179d887",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0e380b9_6550ea02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-05T19:20:18Z",
+      "side": 1,
+      "message": "Yeah, I saw vulkaninfo.cpp.  The gn build target is still referencing vulkaninfo.c today.  Lets land this change regardless of the choice of vulkaninfo.c/cpp.  We can follow up with a change to BUILD.gn and upstream if desired.",
+      "revId": "7e14cf611a2d69d5bd21006c862e1606b179d887",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
