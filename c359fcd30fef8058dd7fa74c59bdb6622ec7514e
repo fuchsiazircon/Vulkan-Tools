@@ -33,6 +33,24 @@
       "revId": "c359fcd30fef8058dd7fa74c59bdb6622ec7514e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f132323_cfcf5ab8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-05T19:18:21Z",
+      "side": 1,
+      "message": "Looks like vulkaninfo.h doesn\u0027t match upstream, I think it should - can you check?",
+      "parentUuid": "95dd3e87_53203c83",
+      "revId": "c359fcd30fef8058dd7fa74c59bdb6622ec7514e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
