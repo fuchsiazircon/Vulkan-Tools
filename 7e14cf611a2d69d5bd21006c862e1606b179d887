@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24ba47e1_18f235ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-10-05T19:04:43Z",
+      "side": 1,
+      "message": "vulkaninfo.c was replaced with vulkaninfo.cpp a while ago. We probably shouldn\u0027t be using it still.",
+      "revId": "7e14cf611a2d69d5bd21006c862e1606b179d887",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
