@@ -90,16 +90,30 @@ if (!is_android) {
     args += [ raw_vulkan_data_dir ] + rebase_path(sources, root_build_dir)
   }
 
-  executable("vulkaninfo") {
-    sources = [ "vulkaninfo/vulkaninfo.c" ]
+  config("Wno-missing-field-initializers") {
+    cflags = [ "-Wno-missing-field-initializers" ]
+  }
 
-    cflags_c = [ "-Wno-missing-field-initializers" ]
+  executable("vulkaninfo") {
+    sources = [ "vulkaninfo/vulkaninfo.cpp" ]
+
+    include_dirs = [
+      "vulkaninfo/generated",
+      "vulkaninfo",
+    ]
 
     deps = [
       "$vulkan_headers_dir:vulkan_headers",
       "//third_party/Vulkan-Loader:libvulkan",
     ]
 
-    configs += [ "//build/config:Wno-conversion" ]
+    configs += [
+      "//build/config:Wno-conversion",
+      ":Wno-missing-field-initializers",
+    ]
+    configs -= [ "//build/config:no_exceptions" ]
+
+    # TODO(fxbug.dev/51937): Remove once exceptions work with shadow call stack.
+    cflags = [ "-fno-sanitize=shadow-call-stack" ]
   }
 }
