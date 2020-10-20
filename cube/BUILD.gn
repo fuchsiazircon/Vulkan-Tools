@@ -1,0 +1,241 @@
+# Copyright (C) 2020 The Fuchsia Authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/compiled_action.gni")
+import("//build/package.gni")
+import("//build_overrides/vulkan_tools.gni")
+import("//src/lib/vulkan/image_pipe_swapchain.gni")
+import("//src/lib/vulkan/layers.gni")
+
+group("cube") {
+  testonly = true
+  deps = [
+    ":vkcube-on-fb",
+    ":vkcube-on-scenic",
+    ":vkcube-skip-present",
+  ]
+}
+
+package("vkcube-on-fb") {
+  testonly = true
+
+  deps = [ ":cube-fb" ]
+
+  binaries = [
+    {
+      name = "cube-fb"
+      dest = "vkcube-on-fb"
+    },
+  ]
+
+  meta = [
+    {
+      path = rebase_path("fuchsia/meta/vkcube-on-fb.cmx")
+      dest = "vkcube-on-fb.cmx"
+    },
+  ]
+
+  public_deps =
+      vulkan_validation_layers.public_deps + image_pipe_swapchain_fb.public_deps
+
+  loadable_modules = vulkan_validation_layers.loadable_modules +
+                     image_pipe_swapchain_fb.loadable_modules
+
+  resources =
+      vulkan_validation_layers.resources + image_pipe_swapchain_fb.resources
+}
+
+package("vkcube-on-scenic") {
+  testonly = true
+
+  deps = [ ":cube-scenic" ]
+
+  binaries = [
+    {
+      name = "cube-scenic"
+      dest = "vkcube-on-scenic"
+    },
+  ]
+
+  meta = [
+    {
+      path = rebase_path("fuchsia/meta/vkcube-on-scenic.cmx")
+      dest = "vkcube-on-scenic.cmx"
+    },
+  ]
+
+  public_deps =
+      vulkan_validation_layers.public_deps + image_pipe_swapchain.public_deps
+
+  loadable_modules = vulkan_validation_layers.loadable_modules +
+                     image_pipe_swapchain.loadable_modules
+
+  resources =
+      vulkan_validation_layers.resources + image_pipe_swapchain.resources
+}
+
+package("vkcube-skip-present") {
+  testonly = true
+
+  deps = [ ":cube-skip-present" ]
+
+  binaries = [
+    {
+      name = "cube-skip-present"
+      dest = "vkcube-skip-present"
+    },
+  ]
+
+  meta = [
+    {
+      path = rebase_path("fuchsia/meta/vkcube-skip-present.cmx")
+      dest = "vkcube-skip-present.cmx"
+    },
+  ]
+
+  public_deps = vulkan_validation_layers.public_deps +
+                image_pipe_swapchain_fb_skip_present.public_deps
+
+  loadable_modules = vulkan_validation_layers.loadable_modules +
+                     image_pipe_swapchain_fb_skip_present.loadable_modules
+  resources = vulkan_validation_layers.resources +
+              image_pipe_swapchain_fb_skip_present.resources
+}
+
+config("cube_config") {
+  cflags = [ "-Wno-implicit-int-float-conversion" ]
+}
+
+executable("cube-scenic") {
+  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
+  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
+
+  defines = [
+    "FUCHSIA_USE_SCENIC=1",
+    "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain\"",
+    "CUBE_FRAG_INC=\"$cube_frag_inc\"",
+    "CUBE_VERT_INC=\"$cube_vert_inc\"",
+  ]
+
+  if (defined(texture_ppm_h)) {
+    path = rebase_path(texture_ppm_h)
+    defines += [ "TEXTURE_PPM_H=\"$path\"" ]
+  }
+
+  sources = [
+    "cube.cpp",
+    "fuchsia/imagepipe_view.cpp",
+    "fuchsia/imagepipe_view.h",
+  ]
+
+  configs += [ ":cube_config" ]
+
+  deps = [
+    ":glslang_frag",
+    ":glslang_vert",
+    "//sdk/fidl/fuchsia.ui.app",
+    "//sdk/fidl/fuchsia.ui.gfx",
+    "//sdk/fidl/fuchsia.ui.scenic",
+    "//sdk/lib/sys/cpp",
+    "//sdk/lib/ui/scenic/cpp",
+    "//third_party/Vulkan-Loader:libvulkan",
+    "//zircon/system/ulib/async-loop:async-loop-cpp",
+    "//zircon/system/ulib/async-loop:async-loop-default",
+    "//zircon/system/ulib/syslog",
+  ]
+}
+
+executable("cube-fb") {
+  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
+  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
+
+  defines = [
+    "FUCHSIA_USE_SCENIC=0",
+    "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain_fb\"",
+    "CUBE_FRAG_INC=\"$cube_frag_inc\"",
+    "CUBE_VERT_INC=\"$cube_vert_inc\"",
+  ]
+
+  if (defined(texture_ppm_h)) {
+    path = rebase_path(texture_ppm_h)
+    defines += [ "TEXTURE_PPM_H=\"$path\"" ]
+  }
+
+  sources = [ "cube.cpp" ]
+
+  configs += [ ":cube_config" ]
+
+  deps = [
+    ":glslang_frag",
+    ":glslang_vert",
+    "//third_party/Vulkan-Loader:libvulkan",
+  ]
+}
+
+executable("cube-skip-present") {
+  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
+  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
+
+  defines = [
+    "FUCHSIA_USE_SCENIC=0",
+    "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain_fb_skip_present\"",
+    "CUBE_FRAG_INC=\"$cube_frag_inc\"",
+    "CUBE_VERT_INC=\"$cube_vert_inc\"",
+  ]
+
+  if (defined(texture_ppm_h)) {
+    path = rebase_path(texture_ppm_h)
+    defines += [ "TEXTURE_PPM_H=\"$path\"" ]
+  }
+
+  sources = [ "cube.cpp" ]
+
+  configs += [ ":cube_config" ]
+
+  deps = [
+    ":glslang_frag",
+    ":glslang_vert",
+    "//third_party/Vulkan-Loader:libvulkan",
+  ]
+}
+
+compiled_action("glslang_frag") {
+  tool = "//third_party/glslang:glslang_validator"
+  outputs = [ "$target_gen_dir/cube.frag.inc" ]
+
+  sources = [ "cube.frag" ]
+
+  args = [
+    "-V",
+    "-x",
+    "-o",
+    rebase_path("$target_gen_dir/cube.frag.inc"),
+    rebase_path("cube.frag"),
+  ]
+}
+
+compiled_action("glslang_vert") {
+  tool = "//third_party/glslang:glslang_validator"
+  outputs = [ "$target_gen_dir/cube.vert.inc" ]
+
+  sources = [ "cube.vert" ]
+
+  args = [
+    "-V",
+    "-x",
+    "-o",
+    rebase_path("$target_gen_dir/cube.vert.inc"),
+    rebase_path("cube.vert"),
+  ]
+}
