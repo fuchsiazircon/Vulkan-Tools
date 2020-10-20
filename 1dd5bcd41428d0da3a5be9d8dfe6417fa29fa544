@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19d226b_48f761e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19891
+      },
+      "writtenOn": "2020-10-20T00:25:36Z",
+      "side": 1,
+      "message": "Is this file only used in the context of a fuchsia checkout? If so this change is safe. Otherwise we can\u0027t do it.",
+      "revId": "1dd5bcd41428d0da3a5be9d8dfe6417fa29fa544",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
