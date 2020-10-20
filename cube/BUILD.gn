@@ -1,0 +1,77 @@
+# Copyright (C) 2018-2019 The ANGLE Project Authors.
+# Copyright (C) 2019 LunarG, Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build_overrides/vulkan_tools.gni")
+import("//build/compiled_action.gni")
+
+config("cube_config") {
+  cflags = [ "-Wno-implicit-int-float-conversion" ]
+}
+
+compiled_action("glslang_frag") {
+  tool = "//third_party/glslang:glslang_validator"
+  outputs = [
+    "$target_gen_dir/cube.frag.inc",
+  ]
+
+  sources = [ "cube.frag" ]
+
+  args = [
+    "-V",
+    "-x",
+    "-o", rebase_path("$target_gen_dir/cube.frag.inc"),
+    rebase_path("cube.frag")
+  ]
+}
+
+compiled_action("glslang_vert") {
+  tool = "//third_party/glslang:glslang_validator"
+  outputs = [
+    "$target_gen_dir/cube.vert.inc",
+  ]
+
+  sources = [ "cube.vert" ]
+
+  args = [
+    "-V",
+    "-x",
+    "-o", rebase_path("$target_gen_dir/cube.vert.inc"),
+    rebase_path("cube.vert")
+  ]
+}
+
+executable("cube") {
+  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
+  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
+  
+  defines = [ 
+    "CUBE_FRAG_INC=\"$cube_frag_inc\"",
+    "CUBE_VERT_INC=\"$cube_vert_inc\""
+  ]
+  if (defined(texture_ppm_h)) {
+    path = rebase_path(texture_ppm_h)
+    defines += [ "TEXTURE_PPM_H=\"$path\"" ]
+  }
+  
+  sources = [ "cube.cpp" ]
+  
+  configs += [ ":cube_config" ]
+  
+  deps = [ 
+    ":glslang_frag",
+    ":glslang_vert",
+    "//third_party/Vulkan-Loader:libvulkan" 
+  ]
+}

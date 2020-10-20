@@ -269,6 +269,9 @@ struct Demo {
 #elif defined(VK_USE_PLATFORM_DISPLAY_KHR)
     vk::Result create_display_surface();
     void run_display();
+#elif defined(VK_USE_PLATFORM_FUCHSIA)
+    vk::Result create_imagepipe_surface();
+    void run();    
 #endif
 
 #if defined(VK_USE_PLATFORM_WIN32_KHR)
@@ -1077,13 +1080,21 @@ void Demo::init_vk() {
     vk::Bool32 platformSurfaceExtFound = VK_FALSE;
     memset(extension_names, 0, sizeof(extension_names));
 
-    auto result = vk::enumerateInstanceExtensionProperties(nullptr, &instance_extension_count,
+#if VK_USE_PLATFORM_FUCHSIA
+    const char* kLayer = "VK_LAYER_FUCHSIA_imagepipe_swapchain_fb";
+    enabled_layers[enabled_layer_count] = kLayer;
+    enabled_layer_count += 1;
+#else
+    const char* kLayer = nullptr;
+#endif
+
+    auto result = vk::enumerateInstanceExtensionProperties(kLayer, &instance_extension_count,
                                                            static_cast<vk::ExtensionProperties *>(nullptr));
     VERIFY(result == vk::Result::eSuccess);
 
     if (instance_extension_count > 0) {
         std::unique_ptr<vk::ExtensionProperties[]> instance_extensions(new vk::ExtensionProperties[instance_extension_count]);
-        result = vk::enumerateInstanceExtensionProperties(nullptr, &instance_extension_count, instance_extensions.get());
+        result = vk::enumerateInstanceExtensionProperties(kLayer, &instance_extension_count, instance_extensions.get());
         VERIFY(result == vk::Result::eSuccess);
 
         for (uint32_t i = 0; i < instance_extension_count; i++) {
@@ -1121,6 +1132,11 @@ void Demo::init_vk() {
                 platformSurfaceExtFound = 1;
                 extension_names[enabled_extension_count++] = VK_EXT_METAL_SURFACE_EXTENSION_NAME;
             }
+#elif defined(VK_USE_PLATFORM_METAL_FUCHSIA)
+            if (!strcmp(VK_FUCHSIA_IMAGEPIPE_SURFACE_EXTENSION_NAME, instance_extensions[i].extensionName)) {
+                platformSurfaceExtFound = 1;
+                extension_names[enabled_extension_count++] = VK_FUCHSIA_IMAGEPIPE_SURFACE_EXTENSION_NAME;
+            }            
 
 #endif
             assert(enabled_extension_count < 64);
@@ -1184,7 +1200,7 @@ void Demo::init_vk() {
     auto const inst_info = vk::InstanceCreateInfo()
                                .setPApplicationInfo(&app)
                                .setEnabledLayerCount(enabled_layer_count)
-                               .setPpEnabledLayerNames(instance_validation_layers)
+                               .setPpEnabledLayerNames(enabled_layers)
                                .setEnabledExtensionCount(enabled_extension_count)
                                .setPpEnabledExtensionNames(extension_names);
 
@@ -1233,12 +1249,12 @@ void Demo::init_vk() {
     memset(extension_names, 0, sizeof(extension_names));
 
     result =
-        gpu.enumerateDeviceExtensionProperties(nullptr, &device_extension_count, static_cast<vk::ExtensionProperties *>(nullptr));
+        gpu.enumerateDeviceExtensionProperties(kLayer, &device_extension_count, static_cast<vk::ExtensionProperties *>(nullptr));
     VERIFY(result == vk::Result::eSuccess);
 
     if (device_extension_count > 0) {
         std::unique_ptr<vk::ExtensionProperties[]> device_extensions(new vk::ExtensionProperties[device_extension_count]);
-        result = gpu.enumerateDeviceExtensionProperties(nullptr, &device_extension_count, device_extensions.get());
+        result = gpu.enumerateDeviceExtensionProperties(kLayer, &device_extension_count, device_extensions.get());
         VERIFY(result == vk::Result::eSuccess);
 
         for (uint32_t i = 0; i < device_extension_count; i++) {
@@ -1315,6 +1331,13 @@ void Demo::create_surface() {
     {
         auto result = create_display_surface();
         VERIFY(result == vk::Result::eSuccess);
+    }
+#elif defined(VK_USE_PLATFORM_FUCHSIA)
+    {
+       auto const createInfo = vk::ImagePipeSurfaceCreateInfoFUCHSIA().setImagePipeHandle(ZX_HANDLE_INVALID);
+
+       auto result = inst.createImagePipeSurfaceFUCHSIA(&createInfo, nullptr, &surface);
+       VERIFY(result == vk::Result::eSuccess);
     }
 #endif
 }
@@ -1861,7 +1884,11 @@ void Demo::prepare_framebuffers() {
 
 vk::ShaderModule Demo::prepare_fs() {
     const uint32_t fragShaderCode[] = {
+#ifdef CUBE_FRAG_INC
+#include CUBE_FRAG_INC
+#else
 #include "cube.frag.inc"
+#endif
     };
 
     frag_shader_module = prepare_shader_module(fragShaderCode, sizeof(fragShaderCode));
@@ -2222,7 +2249,11 @@ void Demo::prepare_textures() {
 
 vk::ShaderModule Demo::prepare_vs() {
     const uint32_t vertShaderCode[] = {
+#ifdef CUBE_VERT_INC
+#include CUBE_VERT_INC
+#else
 #include "cube.vert.inc"
+#endif
     };
 
     vert_shader_module = prepare_shader_module(vertShaderCode, sizeof(vertShaderCode));
@@ -2353,7 +2384,12 @@ void Demo::update_data_buffer() {
 }
 
 /* Convert ppm image data from header file into RGBA texture image */
+#ifdef TEXTURE_PPM_H
+#include TEXTURE_PPM_H
+#else
 #include "lunarg.ppm.h"
+#endif
+
 bool Demo::loadTexture(const char *filename, uint8_t *rgba_data, vk::SubresourceLayout *layout, int32_t *width, int32_t *height) {
     (void)filename;
     char *cPtr;
@@ -2855,6 +2891,41 @@ void Demo::run_display() {
         }
     }
 }
+#elif defined(__Fuchsia__)
+
+void Demo::run() {
+  uint32_t num_frames = 60;
+  uint32_t elapsed_frames = 0;
+  static const float kMsPerSec = std::chrono::milliseconds(std::chrono::seconds(1)).count();
+
+  double total_ms = 0;
+  auto t0 = std::chrono::high_resolution_clock::now();
+
+  while (!quit) {    
+    auto t1 = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double, std::milli> elapsed = t1 - t0;
+    total_ms += elapsed.count();
+    t0 = t1;
+
+    if (elapsed_frames && (elapsed_frames % num_frames) == 0) {
+      float fps = static_cast<float>(num_frames / (total_ms / kMsPerSec));
+      printf("Framerate average for last %u frames: %f frames per second\n", num_frames, fps);
+      total_ms = 0;
+      // attempt to log once per second
+      num_frames = static_cast<uint32_t>(fps);
+      elapsed_frames = 0;
+    }
+
+    draw();
+
+    curFrame++;
+    elapsed_frames++;
+
+    if (frameCount != UINT32_MAX && curFrame == frameCount)
+      quit = true;
+  }
+}
+
 #endif
 
 #if _WIN32
@@ -2999,7 +3070,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR pCmdLine,
     return (int)msg.wParam;
 }
 
-#elif __linux__
+#elif __linux__ || defined(__Fuchsia__)
 
 int main(int argc, char **argv) {
     Demo demo;
@@ -3027,6 +3098,8 @@ int main(int argc, char **argv) {
     demo.run();
 #elif defined(VK_USE_PLATFORM_DISPLAY_KHR)
     demo.run_display();
+#elif defined(VK_USE_PLATFORM_FUCHSIA)
+    demo.run();    
 #endif
 
     demo.cleanup();
