@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import("//build/python/python_action.gni")
 import("//build_overrides/build.gni")
 import("//build_overrides/vulkan_tools.gni")
 
@@ -63,7 +64,7 @@ if (!is_android) {
     }
   }
 
-  action("vulkan_gen_icd_json_file") {
+  python_action("vulkan_gen_icd_json_file") {
     script = "build-gn/generate_vulkan_layers_json.py"
     sources = [ "$vulkan_headers_dir/include/vulkan/vulkan_core.h" ]
     args = [ "--icd" ]
