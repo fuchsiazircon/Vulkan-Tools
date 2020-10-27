@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c82fcdf_067e12cd",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-27T18:07:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3796de88_2540fb49",
+      "range": {
+        "startLine": 1157,
+        "startChar": 0,
+        "endLine": 1162,
+        "endChar": 0
+      },
+      "revId": "7d4ed9737970cb58f1bf369cc1bdc90562e9f89e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8501cddd_57a52c56",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-27T16:45:33Z",
       "side": 1,
       "message": "Verify that imagepipe_view is nullptr or bail at the beginning of this method.",
+      "range": {
+        "startLine": 2927,
+        "startChar": 4,
+        "endLine": 2927,
+        "endChar": 71
+      },
+      "revId": "7d4ed9737970cb58f1bf369cc1bdc90562e9f89e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efb694a_574fb93a",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2927,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-27T18:07:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8501cddd_57a52c56",
       "range": {
         "startLine": 2927,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2713dd12_015939d3",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2935,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-27T18:07:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c05c8e3_6b16b562",
+      "range": {
+        "startLine": 2935,
+        "startChar": 0,
+        "endLine": 2935,
+        "endChar": 73
+      },
+      "revId": "7d4ed9737970cb58f1bf369cc1bdc90562e9f89e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de0a6029_bc6b862e",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-10-27T16:45:33Z",
       "side": 1,
       "message": "why not \"1000\" here ?",
+      "range": {
+        "startLine": 2962,
+        "startChar": 35,
+        "endLine": 2962,
+        "endChar": 94
+      },
+      "revId": "7d4ed9737970cb58f1bf369cc1bdc90562e9f89e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4284f25e_2c039fda",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2962,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-27T18:07:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de0a6029_bc6b862e",
       "range": {
         "startLine": 2962,
         "startChar": 35,
@@ -116,6 +212,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4ba5d5_cbfcd40a",
+        "filename": "cube/fuchsia/imagepipe_view.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-27T18:07:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e672f56a_bbd052cb",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "7d4ed9737970cb58f1bf369cc1bdc90562e9f89e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eb4eaff_71aef836",
@@ -129,6 +249,30 @@
       "writtenOn": "2020-10-27T16:45:33Z",
       "side": 1,
       "message": "log a warning here rather than silent return ?",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 54
+      },
+      "revId": "7d4ed9737970cb58f1bf369cc1bdc90562e9f89e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e704273b_9ff1ce91",
+        "filename": "cube/fuchsia/imagepipe_view.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-27T18:07:22Z",
+      "side": 1,
+      "message": "This path is hit normally so I\u0027d rather not log.",
+      "parentUuid": "3eb4eaff_71aef836",
       "range": {
         "startLine": 90,
         "startChar": 4,
