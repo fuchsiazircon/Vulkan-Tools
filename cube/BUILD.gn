@@ -210,6 +210,34 @@ executable("cube-skip-present") {
   ]
 }
 
+config("cube_wayland_config") {
+  cflags = [ "-Wno-missing-field-initializers" ]
+}
+
+executable("cube-wayland") {
+  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
+  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
+
+  defines = [
+    "CUBE_FRAG_INC=\"$cube_frag_inc\"",
+    "CUBE_VERT_INC=\"$cube_vert_inc\"",
+  ]
+
+  sources = [ "cube.cpp" ]
+
+  configs += [
+    ":cube_config",
+    ":cube_wayland_config",
+  ]
+
+  deps = [
+    ":glslang_frag",
+    ":glslang_vert",
+    "//third_party/Vulkan-Loader:libvulkan",
+    "//third_party/wayland:client",
+  ]
+}
+
 compiled_action("glslang_frag") {
   tool = "//third_party/glslang:glslang_validator"
   outputs = [ "$target_gen_dir/cube.frag.inc" ]
