@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "325ca5da_675eaa75",
+        "filename": "cube/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-11-18T22:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da25fb52_c8f2259c",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 27
+      },
+      "revId": "540fd0604f10942d53575958c7a2b9111b1c9d8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c612cb5d_99b08731",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca542cc0_d0fdb7e7",
+        "filename": "cube/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-11-18T22:52:12Z",
+      "side": 1,
+      "message": "Probably yes, though fxb/50289 hasn\u0027t concluded on executables, so I prefer to stick to the convention used in this file.",
+      "parentUuid": "c612cb5d_99b08731",
+      "range": {
+        "startLine": 217,
+        "startChar": 12,
+        "endLine": 217,
+        "endChar": 24
+      },
+      "revId": "540fd0604f10942d53575958c7a2b9111b1c9d8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11695d52_51a6d300",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-18T22:44:23Z",
       "side": 1,
       "message": "cube_wayland_config",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 25
+      },
+      "revId": "540fd0604f10942d53575958c7a2b9111b1c9d8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86040b5b_461e7bb5",
+        "filename": "cube/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-11-18T22:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11695d52_51a6d300",
       "range": {
         "startLine": 230,
         "startChar": 6,
