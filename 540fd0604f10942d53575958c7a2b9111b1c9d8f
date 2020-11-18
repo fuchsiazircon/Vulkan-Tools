@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da25fb52_c8f2259c",
+        "filename": "cube/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-11-18T22:44:23Z",
+      "side": 1,
+      "message": "cube_wayland_config",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 27
+      },
+      "revId": "540fd0604f10942d53575958c7a2b9111b1c9d8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c612cb5d_99b08731",
+        "filename": "cube/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-11-18T22:44:23Z",
+      "side": 1,
+      "message": "Though I do see other contradicting examples for executable targets in this file, I believe this should be cube_wayland.",
+      "range": {
+        "startLine": 217,
+        "startChar": 12,
+        "endLine": 217,
+        "endChar": 24
+      },
+      "revId": "540fd0604f10942d53575958c7a2b9111b1c9d8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11695d52_51a6d300",
+        "filename": "cube/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-11-18T22:44:23Z",
+      "side": 1,
+      "message": "cube_wayland_config",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 25
+      },
+      "revId": "540fd0604f10942d53575958c7a2b9111b1c9d8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
