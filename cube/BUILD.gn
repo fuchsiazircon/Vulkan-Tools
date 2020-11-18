@@ -223,7 +223,10 @@ executable("cube-wayland") {
     "CUBE_VERT_INC=\"$cube_vert_inc\"",
   ]
 
-  sources = [ "cube.cpp" ]
+  sources = [
+    "cube.cpp", 
+    "xdg-shell-unstable-v6.c"
+  ]
 
   configs += [
     ":cube_config",
