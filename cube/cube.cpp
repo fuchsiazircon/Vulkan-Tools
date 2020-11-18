@@ -23,6 +23,7 @@
 #include <X11/Xutil.h>
 #elif defined(VK_USE_PLATFORM_WAYLAND_KHR)
 #include <linux/input.h>
+#include "xdg-shell-unstable-v6.h"
 #elif defined(VK_USE_PLATFORM_FUCHSIA) && FUCHSIA_USE_SCENIC
 #include <lib/async-loop/cpp/loop.h>
 #include <lib/async-loop/default.h>
@@ -299,8 +300,10 @@ struct Demo {
     wl_registry *registry;
     wl_compositor *compositor;
     wl_surface *window;
-    wl_shell *shell;
-    wl_shell_surface *shell_surface;
+    zxdg_shell_v6 *shell;
+    zxdg_surface_v6 *window_surface;
+    bool xdg_surface_has_been_configured;
+    zxdg_toplevel_v6 *window_toplevel;
     wl_seat *seat;
     wl_pointer *pointer;
     wl_keyboard *keyboard;
@@ -415,15 +418,11 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 #endif
 
 #if defined(VK_USE_PLATFORM_WAYLAND_KHR)
-static void handle_ping(void *data, wl_shell_surface *shell_surface, uint32_t serial) {
-    wl_shell_surface_pong(shell_surface, serial);
+static void handle_ping(void *data, zxdg_shell_v6 *shell, uint32_t serial) {
+    zxdg_shell_v6_pong(shell, serial);
 }
 
-static void handle_configure(void *data, wl_shell_surface *shell_surface, uint32_t edges, int32_t width, int32_t height) {}
-
-static void handle_popup_done(void *data, wl_shell_surface *shell_surface) {}
-
-static const wl_shell_surface_listener shell_surface_listener = {handle_ping, handle_configure, handle_popup_done};
+static const zxdg_shell_v6_listener shell_listener = {handle_ping};
 
 static void pointer_handle_enter(void *data, struct wl_pointer *pointer, uint32_t serial, struct wl_surface *surface, wl_fixed_t sx,
                                  wl_fixed_t sy) {}
@@ -436,7 +435,7 @@ static void pointer_handle_button(void *data, struct wl_pointer *wl_pointer, uin
                                   uint32_t state) {
     Demo *demo = (Demo *)data;
     if (button == BTN_LEFT && state == WL_POINTER_BUTTON_STATE_PRESSED) {
-        wl_shell_surface_move(demo->shell_surface, demo->seat, serial);
+        zxdg_toplevel_v6_move(demo->window_toplevel, demo->seat, serial);
     }
 }
 
@@ -507,11 +506,12 @@ static const wl_seat_listener seat_listener = {
 static void registry_handle_global(void *data, wl_registry *registry, uint32_t id, const char *interface, uint32_t version) {
     Demo *demo = (Demo *)data;
     // pickup wayland objects when they appear
-    if (strcmp(interface, "wl_compositor") == 0) {
+    if (strcmp(interface, wl_compositor_interface.name) == 0) {
         demo->compositor = (wl_compositor *)wl_registry_bind(registry, id, &wl_compositor_interface, 1);
-    } else if (strcmp(interface, "wl_shell") == 0) {
-        demo->shell = (wl_shell *)wl_registry_bind(registry, id, &wl_shell_interface, 1);
-    } else if (strcmp(interface, "wl_seat") == 0) {
+    } else if (strcmp(interface, zxdg_shell_v6_interface.name) == 0) {
+        demo->shell = static_cast<decltype(demo->shell)>(wl_registry_bind(registry, id, &zxdg_shell_v6_interface, version));
+        printf("Got demo->shell %p\n", demo->shell);
+    } else if (strcmp(interface, wl_seat_interface.name) == 0) {
         demo->seat = (wl_seat *)wl_registry_bind(registry, id, &wl_seat_interface, 1);
         wl_seat_add_listener(demo->seat, &seat_listener, demo);
     }
@@ -543,8 +543,9 @@ Demo::Demo()
       registry{nullptr},
       compositor{nullptr},
       window{nullptr},
-      shell{nullptr},
-      shell_surface{nullptr},
+      window_surface{nullptr},
+      xdg_surface_has_been_configured{false},
+      window_toplevel{nullptr},
       seat{nullptr},
       pointer{nullptr},
       keyboard{nullptr},
@@ -690,9 +691,9 @@ void Demo::cleanup() {
     wl_keyboard_destroy(keyboard);
     wl_pointer_destroy(pointer);
     wl_seat_destroy(seat);
-    wl_shell_surface_destroy(shell_surface);
+    zxdg_toplevel_v6_destroy(window_toplevel);
+    zxdg_surface_v6_destroy(window_surface);
     wl_surface_destroy(window);
-    wl_shell_destroy(shell);
     wl_compositor_destroy(compositor);
     wl_registry_destroy(registry);
     wl_display_disconnect(display);
@@ -2796,24 +2797,78 @@ void Demo::run() {
     }
 }
 
+static void handle_surface_configure(void *data, zxdg_surface_v6 *xdg_surface, uint32_t serial) {
+    Demo *demo = (Demo *)data;
+    zxdg_surface_v6_ack_configure(xdg_surface, serial);
+    if (demo->xdg_surface_has_been_configured) {
+        demo->resize();
+    }
+    demo->xdg_surface_has_been_configured = true;
+}
+
+static const zxdg_surface_v6_listener surface_listener = {handle_surface_configure};
+
+static void handle_toplevel_configure(void *data, zxdg_toplevel_v6 *xdg_toplevel, int32_t width, int32_t height,
+                                      struct wl_array *states) {
+    printf("handle_toplevel_configure width %d height %d\n", (int)width, (int)height);
+    Demo *demo = (Demo *)data;
+    demo->width = width;
+    demo->height = height;
+    // This will be followed by a surface configure
+}
+
+static void handle_toplevel_close(void *data, zxdg_toplevel_v6 *xdg_toplevel) {
+    Demo *demo = (Demo *)data;
+    demo->quit = true;
+}
+
+static const zxdg_toplevel_v6_listener toplevel_listener = {handle_toplevel_configure, handle_toplevel_close};
+
 void Demo::create_window() {
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
+    if (!shell) {
+        printf("Compositor did not provide the standard protocol shell\n");
+        fflush(stdout);
+        exit(1);
+    }
+    zxdg_shell_v6_add_listener(shell, &shell_listener, this);
+
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
     window = wl_compositor_create_surface(compositor);
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
     if (!window) {
         printf("Can not create wayland_surface from compositor!\n");
         fflush(stdout);
         exit(1);
     }
 
-    shell_surface = wl_shell_get_shell_surface(shell, window);
-    if (!shell_surface) {
-        printf("Can not get shell_surface from wayland_surface!\n");
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
+    window_surface = zxdg_shell_v6_get_xdg_surface(shell, window);
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
+    if (!window_surface) {
+        printf("Can not get xdg_surface from wayland_surface!\n");
         fflush(stdout);
         exit(1);
     }
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
+    window_toplevel = zxdg_surface_v6_get_toplevel(window_surface);
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
+    if (!window_toplevel) {
+        printf("Can not allocate xdg_toplevel for xdg_surface!\n");
+        fflush(stdout);
+        exit(1);
+    }
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
+    zxdg_surface_v6_add_listener(window_surface, &surface_listener, this);
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
+    zxdg_toplevel_v6_add_listener(window_toplevel, &toplevel_listener, this);
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
+    zxdg_toplevel_v6_set_title(window_toplevel, APP_SHORT_NAME);
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
 
-    wl_shell_surface_add_listener(shell_surface, &shell_surface_listener, this);
-    wl_shell_surface_set_toplevel(shell_surface);
-    wl_shell_surface_set_title(shell_surface, APP_SHORT_NAME);
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
+    wl_surface_commit(window);
+    printf("%s:%d\n", __func__, __LINE__); fflush(stdout);
 }
 #elif defined(VK_USE_PLATFORM_METAL_EXT)
 void Demo::run() {
