@@ -219,11 +219,15 @@ executable("cube-wayland") {
   cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
 
   defines = [
+    "USE_XDG_SHELL=1",
     "CUBE_FRAG_INC=\"$cube_frag_inc\"",
     "CUBE_VERT_INC=\"$cube_vert_inc\"",
   ]
 
-  sources = [ "cube.cpp" ]
+  sources = [
+    "cube.cpp", 
+    "xdg-shell-unstable-v6.c"
+  ]
 
   configs += [
     ":cube_config",
