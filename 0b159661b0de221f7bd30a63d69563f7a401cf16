@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc5214e_e1f28d15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16540
+      },
+      "writtenOn": "2020-11-19T21:15:47Z",
+      "side": 1,
+      "message": "I plan on fixing this in the bridge so this isn\u0027t needed. This is just a quick and dirty work-around.",
+      "revId": "0b159661b0de221f7bd30a63d69563f7a401cf16",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
