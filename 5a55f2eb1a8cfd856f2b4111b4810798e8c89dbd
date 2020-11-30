@@ -16,6 +16,24 @@
       "message": "remove?",
       "revId": "5a55f2eb1a8cfd856f2b4111b4810798e8c89dbd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7efd3c_6e0d37bb",
+        "filename": "cube/fuchsia/meta/vkcube-on-scenic.cmx",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-11-30T18:58:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1d216ae_1e006522",
+      "revId": "5a55f2eb1a8cfd856f2b4111b4810798e8c89dbd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
