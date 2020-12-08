@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a5338f_93fc37f2",
+        "filename": "cube/fuchsia/meta/vkcube-on-fb.cmx",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-12-08T00:18:37Z",
+      "side": 1,
+      "message": "Add \"sdk/lib/diagnostics/syslog/client.shard.cmx\" ?",
+      "revId": "94662a06da46cd7e40af0440a6267ff96577d22f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a437e82_30c47146",
+        "filename": "cube/fuchsia/meta/vkcube-skip-present.cmx",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-12-08T00:18:37Z",
+      "side": 1,
+      "message": "syslog shard also here?",
+      "revId": "94662a06da46cd7e40af0440a6267ff96577d22f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
