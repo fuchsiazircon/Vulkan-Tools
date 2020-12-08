@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5175278_12089d58",
+        "filename": "cube/fuchsia/meta/vkcube-on-fb.cmx",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-12-08T18:11:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a5338f_93fc37f2",
+      "revId": "94662a06da46cd7e40af0440a6267ff96577d22f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a437e82_30c47146",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-08T00:18:37Z",
       "side": 1,
       "message": "syslog shard also here?",
+      "revId": "94662a06da46cd7e40af0440a6267ff96577d22f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25820415_607e8c80",
+        "filename": "cube/fuchsia/meta/vkcube-skip-present.cmx",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-12-08T18:11:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a437e82_30c47146",
       "revId": "94662a06da46cd7e40af0440a6267ff96577d22f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
