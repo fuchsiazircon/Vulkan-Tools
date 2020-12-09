@@ -5,5 +5,10 @@
     ],
     "program": {
         "binary": "bin/vkcube-on-scenic"
+    },
+    "sandbox": {
+        "services": [
+            "fuchsia.ui.scenic.Scenic"
+        ]
     }
 }
