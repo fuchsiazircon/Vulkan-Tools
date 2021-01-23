@@ -249,6 +249,7 @@ compiled_action("glslang_frag") {
   sources = [ "cube.frag" ]
 
   args = [
+    "--quiet",
     "-V",
     "-x",
     "-o",
@@ -264,6 +265,7 @@ compiled_action("glslang_vert") {
   sources = [ "cube.vert" ]
 
   args = [
+    "--quiet",
     "-V",
     "-x",
     "-o",
