@@ -121,6 +121,11 @@ executable("cube-scenic") {
   cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
   cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
 
+  inputs = [
+    cube_frag_inc,
+    cube_vert_inc,
+  ]
+
   defines = [
     "FUCHSIA_USE_SCENIC=1",
     "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain\"",
