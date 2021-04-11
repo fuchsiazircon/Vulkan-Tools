@@ -118,8 +118,8 @@ config("cube_config") {
 }
 
 executable("cube-scenic") {
-  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
-  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
+  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc", root_build_dir)
+  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc", root_build_dir)
 
   inputs = [
     cube_frag_inc,
@@ -134,7 +134,7 @@ executable("cube-scenic") {
   ]
 
   if (defined(texture_ppm_h)) {
-    path = rebase_path(texture_ppm_h)
+    path = rebase_path(texture_ppm_h, root_build_dir)
     defines += [ "TEXTURE_PPM_H=\"$path\"" ]
   }
 
@@ -162,8 +162,8 @@ executable("cube-scenic") {
 }
 
 executable("cube-fb") {
-  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
-  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
+  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc", root_build_dir)
+  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc", root_build_dir)
 
   inputs = [
     cube_frag_inc,
@@ -178,7 +178,7 @@ executable("cube-fb") {
   ]
 
   if (defined(texture_ppm_h)) {
-    path = rebase_path(texture_ppm_h)
+    path = rebase_path(texture_ppm_h, root_build_dir)
     defines += [ "TEXTURE_PPM_H=\"$path\"" ]
   }
 
@@ -194,8 +194,8 @@ executable("cube-fb") {
 }
 
 executable("cube-skip-present") {
-  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
-  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
+  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc", root_build_dir)
+  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc", root_build_dir)
 
   inputs = [
     cube_frag_inc,
@@ -210,7 +210,7 @@ executable("cube-skip-present") {
   ]
 
   if (defined(texture_ppm_h)) {
-    path = rebase_path(texture_ppm_h)
+    path = rebase_path(texture_ppm_h, root_build_dir)
     defines += [ "TEXTURE_PPM_H=\"$path\"" ]
   }
 
@@ -230,8 +230,8 @@ config("cube_wayland_config") {
 }
 
 executable("cube-wayland") {
-  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
-  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
+  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc", root_build_dir)
+  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc", root_build_dir)
 
   inputs = [
     cube_frag_inc,
@@ -273,8 +273,8 @@ compiled_action("glslang_frag") {
     "-V",
     "-x",
     "-o",
-    rebase_path("$target_gen_dir/cube.frag.inc"),
-    rebase_path("cube.frag"),
+    rebase_path("$target_gen_dir/cube.frag.inc", root_build_dir),
+    rebase_path("cube.frag", root_build_dir),
   ]
 }
 
@@ -289,7 +289,7 @@ compiled_action("glslang_vert") {
     "-V",
     "-x",
     "-o",
-    rebase_path("$target_gen_dir/cube.vert.inc"),
-    rebase_path("cube.vert"),
+    rebase_path("$target_gen_dir/cube.vert.inc", root_build_dir),
+    rebase_path("cube.vert", root_build_dir),
   ]
 }
