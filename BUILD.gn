@@ -53,6 +53,7 @@ if (!is_android) {
     sources = [
       "icd/generated/mock_icd.cpp",
       "icd/generated/mock_icd.h",
+      "icd/generated/vk_typemap_helper.h",
     ]
     if (is_win) {
       sources += [ "icd/VkICD_mock_icd.def" ]
@@ -65,6 +66,10 @@ if (!is_android) {
 
   action("vulkan_gen_icd_json_file") {
     script = "build-gn/generate_vulkan_layers_json.py"
+<<<<<<< HEAD   (f0b70f [build] Add fragment files to cube-scenic inputs)
+=======
+    public_deps = [ "$vulkan_headers_dir:vulkan_headers" ]
+>>>>>>> BRANCH (a74613 docs: Update README to point to GitHub Actions)
     sources = [ "$vulkan_headers_dir/include/vulkan/vulkan_core.h" ]
     args = [ "--icd" ]
     if (is_win) {
