@@ -67,7 +67,8 @@ enum class OutputType { text, html, json, vkconfig_output };
 
 class Printer {
   public:
-    Printer(OutputType output_type, std::ostream &out, const uint32_t selected_gpu, const VulkanVersion vulkan_version)
+    Printer(OutputType output_type, std::ostream &out, const uint32_t selected_gpu, const VulkanVersion vulkan_version,
+            std::string start_string = "")
         : output_type(output_type), out(out) {
         switch (output_type) {
             case (OutputType::text):
@@ -75,7 +76,6 @@ class Printer {
                 out << "VULKANINFO\n";
                 out << "==========\n\n";
                 out << "Vulkan Instance Version: " << VkVersionString(vulkan_version) << "\n\n\n";
-
                 break;
             case (OutputType::html):
                 out << "<!doctype html>\n";
@@ -172,20 +172,9 @@ class Printer {
                 indents += 3;
                 break;
             case (OutputType::json):
-                out << "{\n";
-                out << "\t\"$schema\": \"https://schema.khronos.org/vulkan/devsim_1_0_0.json#\",\n";
-                out << "\t\"comments\": {\n";
-                out << "\t\t\"desc\": \"JSON configuration file describing GPU " << selected_gpu
-                    << ". Generated using the vulkaninfo program.\",\n";
-                out << "\t\t\"vulkanApiVersion\": \"" << VkVersionString(vulkan_version) << "\"\n";
-                out << "\t}";
-                indents++;
-                is_first_item.push(false);
-                is_array.push(false);
-                break;
+                /* fall through */
             case (OutputType::vkconfig_output):
-                out << "{\n";
-                out << "\t\"Vulkan Instance Version\": \"" << VkVersionString(vulkan_version) << "\"";
+                out << start_string;
                 indents++;
                 is_first_item.push(false);
                 is_array.push(false);
@@ -268,6 +257,11 @@ class Printer {
         return *this;
     }
 
+    Printer &SetAlwaysOpenDetails(bool value = true) {
+        should_always_open = value;
+        return *this;
+    }
+
     Printer &SetTitleAsType() {
         set_object_name_as_type = true;
         return *this;
@@ -309,7 +303,7 @@ class Printer {
             }
             case (OutputType::html):
                 out << std::string(static_cast<size_t>(indents), '\t');
-                if (set_details_open) {
+                if (set_details_open || should_always_open) {
                     out << "<details open>";
                     set_details_open = false;
                 } else {
@@ -409,7 +403,7 @@ class Printer {
             }
             case (OutputType::html):
                 out << std::string(static_cast<size_t>(indents), '\t');
-                if (set_details_open) {
+                if (set_details_open || should_always_open) {
                     out << "<details open>";
                     set_details_open = false;
                 } else {
@@ -614,6 +608,10 @@ class Printer {
                     << DecorateAsValue(std::to_string(revision)) << "</summary></details>\n";
                 break;
             case (OutputType::json):
+                ObjectStart("");
+                PrintKeyString("extensionName", ext_name);
+                PrintKeyValue("specVersion", revision);
+                ObjectEnd();
                 break;
             case (OutputType::vkconfig_output):
                 ObjectStart(ext_name);
@@ -669,6 +667,9 @@ class Printer {
 
     // open <details>
     bool set_details_open = false;
+
+    // always open <details>
+    bool should_always_open = false;
 
     // make object titles the color of types
     bool set_object_name_as_type = false;
