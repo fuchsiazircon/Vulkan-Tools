@@ -16,6 +16,24 @@
       "message": "Integration doesn\u0027t appear to have been rolled for this change.  How was this one verified as working ?",
       "revId": "ae483af60f41cedf2013c7caf3725f48b1588d34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f82298e_50c2b3a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-04-22T21:53:37Z",
+      "side": 1,
+      "message": "Locally in my build, and I forgot to roll it. Sorry! Would you like me to?\nDid this break something that I missed?",
+      "parentUuid": "28eb803c_f834accd",
+      "revId": "ae483af60f41cedf2013c7caf3725f48b1588d34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
