@@ -52,6 +52,24 @@
       "parentUuid": "8f82298e_50c2b3a0",
       "revId": "ae483af60f41cedf2013c7caf3725f48b1588d34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996d2c33_948fbbeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-04-22T23:20:47Z",
+      "side": 1,
+      "message": "if reverting locally fixes your issue then I will gladly take a revert",
+      "parentUuid": "e1dfc07d_c7df9d15",
+      "revId": "ae483af60f41cedf2013c7caf3725f48b1588d34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
