@@ -337,7 +337,7 @@ struct Demo {
     bool use_staging_buffer;
     bool use_xlib;
     bool separate_present_queue;
-    uint32_t gpu_number;
+    int32_t gpu_number;
     bool protected_output;
 
     vk::Instance inst;
