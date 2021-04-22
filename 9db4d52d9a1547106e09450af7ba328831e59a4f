@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3561ba51_8d5e4edd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 42168
+      },
+      "writtenOn": "2021-04-22T23:32:20Z",
+      "side": 1,
+      "message": "Upstream rev was https://github.com/KhronosGroup/Vulkan-Tools/commit/a3b988fa55885a3da83e33724e7beaaaeeee297c",
+      "revId": "9db4d52d9a1547106e09450af7ba328831e59a4f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
