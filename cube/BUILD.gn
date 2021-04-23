@@ -121,10 +121,10 @@ executable("cube-scenic") {
   cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
   cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
 
-  inputs = [
-    cube_frag_inc,
-    cube_vert_inc,
-  ]
+  # inputs = [
+  #   cube_frag_inc,
+  #   cube_vert_inc,
+  # ]
 
   defines = [
     "FUCHSIA_USE_SCENIC=1",
@@ -165,10 +165,10 @@ executable("cube-fb") {
   cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
   cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
 
-  inputs = [
-    cube_frag_inc,
-    cube_vert_inc,
-  ]
+  # inputs = [
+  #   cube_frag_inc,
+  #   cube_vert_inc,
+  # ]
 
   defines = [
     "FUCHSIA_USE_SCENIC=0",
@@ -197,10 +197,10 @@ executable("cube-skip-present") {
   cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
   cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
 
-  inputs = [
-    cube_frag_inc,
-    cube_vert_inc,
-  ]
+  # inputs = [
+  #   cube_frag_inc,
+  #   cube_vert_inc,
+  # ]
 
   defines = [
     "FUCHSIA_USE_SCENIC=0",
@@ -233,10 +233,10 @@ executable("cube-wayland") {
   cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc")
   cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc")
 
-  inputs = [
-    cube_frag_inc,
-    cube_vert_inc,
-  ]
+  # inputs = [
+  #   cube_frag_inc,
+  #   cube_vert_inc,
+  # ]
 
   defines = [
     "USE_XDG_SHELL=1",
