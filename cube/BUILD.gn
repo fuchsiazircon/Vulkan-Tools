@@ -162,8 +162,11 @@ executable("cube-scenic") {
 }
 
 executable("cube-fb") {
-  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc", root_build_dir)
-  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc", root_build_dir)
+  cube_frag_inc = "$target_gen_dir/cube.frag.inc"
+  cube_vert_inc = "$target_gen_dir/cube.vert.inc"
+
+  cube_frag_inc_rebased = rebase_path($cube_frag_inc, root_build_dir)
+  cube_vert_inc_rebased = rebase_path($cube_vert_inc, root_build_dir)
 
   inputs = [
     cube_frag_inc,
@@ -173,8 +176,8 @@ executable("cube-fb") {
   defines = [
     "FUCHSIA_USE_SCENIC=0",
     "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain_fb\"",
-    "CUBE_FRAG_INC=\"$cube_frag_inc\"",
-    "CUBE_VERT_INC=\"$cube_vert_inc\"",
+    "CUBE_FRAG_INC=\"$cube_frag_inc_rebased\"",
+    "CUBE_VERT_INC=\"$cube_vert_inc_rebased\"",
   ]
 
   if (defined(texture_ppm_h)) {
@@ -194,8 +197,11 @@ executable("cube-fb") {
 }
 
 executable("cube-skip-present") {
-  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc", root_build_dir)
-  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc", root_build_dir)
+  cube_frag_inc = "$target_gen_dir/cube.frag.inc"
+  cube_vert_inc = "$target_gen_dir/cube.vert.inc"
+
+  cube_frag_inc_rebased = rebase_path($cube_frag_inc, root_build_dir)
+  cube_vert_inc_rebased = rebase_path($cube_vert_inc, root_build_dir)
 
   inputs = [
     cube_frag_inc,
@@ -205,8 +211,8 @@ executable("cube-skip-present") {
   defines = [
     "FUCHSIA_USE_SCENIC=0",
     "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain_fb_skip_present\"",
-    "CUBE_FRAG_INC=\"$cube_frag_inc\"",
-    "CUBE_VERT_INC=\"$cube_vert_inc\"",
+    "CUBE_FRAG_INC=\"$cube_frag_inc_rebased\"",
+    "CUBE_VERT_INC=\"$cube_vert_inc_rebased\"",
   ]
 
   if (defined(texture_ppm_h)) {
@@ -230,8 +236,11 @@ config("cube_wayland_config") {
 }
 
 executable("cube-wayland") {
-  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc", root_build_dir)
-  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc", root_build_dir)
+  cube_frag_inc = "$target_gen_dir/cube.frag.inc"
+  cube_vert_inc = "$target_gen_dir/cube.vert.inc"
+
+  cube_frag_inc_rebased = rebase_path($cube_frag_inc, root_build_dir)
+  cube_vert_inc_rebased = rebase_path($cube_vert_inc, root_build_dir)
 
   inputs = [
     cube_frag_inc,
@@ -240,8 +249,8 @@ executable("cube-wayland") {
 
   defines = [
     "USE_XDG_SHELL=1",
-    "CUBE_FRAG_INC=\"$cube_frag_inc\"",
-    "CUBE_VERT_INC=\"$cube_vert_inc\"",
+    "CUBE_FRAG_INC=\"$cube_frag_inc_rebased\"",
+    "CUBE_VERT_INC=\"$cube_vert_inc_rebased\"",
   ]
 
   sources = [
