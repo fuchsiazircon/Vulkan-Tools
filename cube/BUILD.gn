@@ -114,12 +114,11 @@ package("vkcube-skip-present") {
 }
 
 config("cube_config") {
-  cflags = [ "-Wno-implicit-int-float-conversion" ]
-}
+  cube_frag_inc = "$target_gen_dir/cube.frag.inc"
+  cube_vert_inc = "$target_gen_dir/cube.vert.inc"
 
-executable("cube-scenic") {
-  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc", root_build_dir)
-  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc", root_build_dir)
+  cube_frag_inc_rebased = rebase_path(cube_frag_inc, root_build_dir)
+  cube_vert_inc_rebased = rebase_path(cube_vert_inc, root_build_dir)
 
   inputs = [
     cube_frag_inc,
@@ -127,10 +126,19 @@ executable("cube-scenic") {
   ]
 
   defines = [
+    "CUBE_FRAG_INC=\"$cube_frag_inc_rebased\"",
+    "CUBE_VERT_INC=\"$cube_vert_inc_rebased\"",
+  ]
+
+  include_dirs = [ root_build_dir ]
+
+  cflags = [ "-Wno-implicit-int-float-conversion" ]
+}
+
+executable("cube-scenic") {
+  defines = [
     "FUCHSIA_USE_SCENIC=1",
     "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain\"",
-    "CUBE_FRAG_INC=\"$cube_frag_inc\"",
-    "CUBE_VERT_INC=\"$cube_vert_inc\"",
   ]
 
   if (defined(texture_ppm_h)) {
@@ -162,19 +170,9 @@ executable("cube-scenic") {
 }
 
 executable("cube-fb") {
-  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc", root_build_dir)
-  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc", root_build_dir)
-
-  inputs = [
-    cube_frag_inc,
-    cube_vert_inc,
-  ]
-
   defines = [
     "FUCHSIA_USE_SCENIC=0",
     "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain_fb\"",
-    "CUBE_FRAG_INC=\"$cube_frag_inc\"",
-    "CUBE_VERT_INC=\"$cube_vert_inc\"",
   ]
 
   if (defined(texture_ppm_h)) {
@@ -194,19 +192,9 @@ executable("cube-fb") {
 }
 
 executable("cube-skip-present") {
-  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc", root_build_dir)
-  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc", root_build_dir)
-
-  inputs = [
-    cube_frag_inc,
-    cube_vert_inc,
-  ]
-
   defines = [
     "FUCHSIA_USE_SCENIC=0",
     "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain_fb_skip_present\"",
-    "CUBE_FRAG_INC=\"$cube_frag_inc\"",
-    "CUBE_VERT_INC=\"$cube_vert_inc\"",
   ]
 
   if (defined(texture_ppm_h)) {
@@ -230,19 +218,7 @@ config("cube_wayland_config") {
 }
 
 executable("cube-wayland") {
-  cube_frag_inc = rebase_path("$target_gen_dir/cube.frag.inc", root_build_dir)
-  cube_vert_inc = rebase_path("$target_gen_dir/cube.vert.inc", root_build_dir)
-
-  inputs = [
-    cube_frag_inc,
-    cube_vert_inc,
-  ]
-
-  defines = [
-    "USE_XDG_SHELL=1",
-    "CUBE_FRAG_INC=\"$cube_frag_inc\"",
-    "CUBE_VERT_INC=\"$cube_vert_inc\"",
-  ]
+  defines = [ "USE_XDG_SHELL=1" ]
 
   sources = [
     "cube.cpp",
