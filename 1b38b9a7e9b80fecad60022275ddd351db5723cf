@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a529805_49c47f1c",
+        "filename": "cube/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2021-05-05T19:43:16Z",
+      "side": 1,
+      "message": "still needed ?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "1b38b9a7e9b80fecad60022275ddd351db5723cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f135be29_f7150121",
+        "filename": "cube/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2021-05-05T19:43:16Z",
+      "side": 1,
+      "message": "is this mixed \"-\" \"_\" desired ?",
+      "range": {
+        "startLine": 70,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 52
+      },
+      "revId": "1b38b9a7e9b80fecad60022275ddd351db5723cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
