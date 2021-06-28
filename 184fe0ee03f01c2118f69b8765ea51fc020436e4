@@ -16,6 +16,24 @@
       "message": "Are these SDK paths available for components that are built in-tree?",
       "revId": "184fe0ee03f01c2118f69b8765ea51fc020436e4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "940d1591_46b798a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-06-28T16:31:24Z",
+      "side": 1,
+      "message": "Yes, they are portable. See RFC-0106 which I should have linked to in the commit message.",
+      "parentUuid": "181c9629_7f5488cd",
+      "revId": "184fe0ee03f01c2118f69b8765ea51fc020436e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
