@@ -15,7 +15,6 @@
 import("//build/compiled_action.gni")
 import("//build/components/fuchsia_package_with_single_component.gni")
 import("//build_overrides/vulkan_tools.gni")
-import("//src/lib/vulkan/image_pipe_swapchain.gni")
 import("//src/lib/vulkan/layers.gni")
 import("//src/sys/component_index/component_index.gni")
 
