@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90533cb_cbab19a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29098
+      },
+      "writtenOn": "2021-08-12T15:48:17Z",
+      "side": 1,
+      "message": "this is needed to not have vkcube continue to render after the wayland connection is closed",
+      "revId": "b172eb482e58ebf0c8317dc1242dd18f2c4a6f8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
