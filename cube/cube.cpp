@@ -2975,14 +2975,19 @@ void Demo::create_xcb_window() {
 void Demo::run() {
     while (!quit) {
         if (pause) {
-            wl_display_dispatch(display);
-        } else {
-            wl_display_dispatch_pending(display);
-            update_data_buffer();
-            draw();
-            curFrame++;
-            if (frameCount != UINT32_MAX && curFrame == frameCount) {
+            if (wl_display_dispatch(display) < 0) {
                 quit = true;
+            }
+        } else {
+            if (wl_display_dispatch_pending(display) < 0) {
+                quit = true;
+            } else {
+                update_data_buffer();
+                draw();
+                curFrame++;
+                if (frameCount != UINT32_MAX && curFrame == frameCount) {
+                    quit = true;
+                }
             }
         }
     }
