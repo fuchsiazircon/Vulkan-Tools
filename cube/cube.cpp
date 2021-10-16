@@ -337,7 +337,7 @@ struct Demo {
     bool use_staging_buffer;
     bool use_xlib;
     bool separate_present_queue;
-    uint32_t gpu_number;
+    int32_t gpu_number;
     bool protected_output;
 
     vk::Instance inst;
@@ -503,8 +503,10 @@ static void pointer_handle_button(void *data, struct wl_pointer *wl_pointer, uin
 
 static void pointer_handle_axis(void *data, struct wl_pointer *wl_pointer, uint32_t time, uint32_t axis, wl_fixed_t value) {}
 
+static void pointer_handle_frame(void *data, struct wl_pointer *wl_pointer) {}
+
 static const struct wl_pointer_listener pointer_listener = {
-    pointer_handle_enter, pointer_handle_leave, pointer_handle_motion, pointer_handle_button, pointer_handle_axis,
+    pointer_handle_enter, pointer_handle_leave, pointer_handle_motion, pointer_handle_button, pointer_handle_axis, pointer_handle_frame,
 };
 
 static void keyboard_handle_keymap(void *data, struct wl_keyboard *keyboard, uint32_t format, int fd, uint32_t size) {}
@@ -2973,14 +2975,19 @@ void Demo::create_xcb_window() {
 void Demo::run() {
     while (!quit) {
         if (pause) {
-            wl_display_dispatch(display);
-        } else {
-            wl_display_dispatch_pending(display);
-            update_data_buffer();
-            draw();
-            curFrame++;
-            if (frameCount != UINT32_MAX && curFrame == frameCount) {
+            if (wl_display_dispatch(display) < 0) {
                 quit = true;
+            }
+        } else {
+            if (wl_display_dispatch_pending(display) < 0) {
+                quit = true;
+            } else {
+                update_data_buffer();
+                draw();
+                curFrame++;
+                if (frameCount != UINT32_MAX && curFrame == frameCount) {
+                    quit = true;
+                }
             }
         }
     }
