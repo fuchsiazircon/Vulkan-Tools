@@ -115,8 +115,5 @@ if (!is_android) {
 
     configs += [ ":vulkaninfo_warnings" ]
     configs -= [ "//build/config:no_exceptions" ]
-
-    # TODO(fxbug.dev/51937): Remove once exceptions work with shadow call stack.
-    cflags = [ "-fno-sanitize=shadow-call-stack" ]
   }
 }
