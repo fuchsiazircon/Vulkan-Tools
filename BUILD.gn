@@ -97,6 +97,7 @@ if (!is_android) {
       "-Wno-conversion",
       "-Wno-implicit-fallthrough",
       "-Wno-missing-field-initializers",
+      "-Wno-extra-semi",
     ]
   }
 
