@@ -41,6 +41,7 @@
 #include <csignal>
 #include <iostream>
 #include <sstream>
+#include <chrono>
 #include <memory>
 
 #define VULKAN_HPP_NO_EXCEPTIONS
@@ -80,6 +81,36 @@
         exit(1);                     \
     } while (0)
 #endif
+
+class FpsPrinter {
+    static constexpr float kMsPerSec = 1000;
+
+public:
+    void Frame() {
+        auto t1 = std::chrono::high_resolution_clock::now();
+        std::chrono::duration<double, std::milli> elapsed = t1 - t0_;
+        total_ms_ += elapsed.count();
+        t0_ = t1;
+
+        if (elapsed_frames_ && (elapsed_frames_ % num_frames_) == 0) {
+            float fps = static_cast<float>(num_frames_ / (total_ms_ / kMsPerSec));
+            printf("Framerate average for last %u frames: %f frames per second\n", num_frames_, fps);
+            fflush(stdout);
+            total_ms_ = 0;
+            // attempt to log once per second
+            num_frames_ = static_cast<uint32_t>(fps);
+            elapsed_frames_ = 0;
+        }
+
+        elapsed_frames_++;
+    }
+
+private:
+    uint32_t num_frames_ = 60;
+    uint32_t elapsed_frames_ = 0;
+    double total_ms_ = 0;
+    std::chrono::high_resolution_clock::time_point t0_ = std::chrono::high_resolution_clock::now();
+};
 
 struct texture_object {
     vk::Sampler sampler;
@@ -2915,6 +2946,8 @@ void Demo::handle_xcb_event(const xcb_generic_event_t *event) {
 }
 
 void Demo::run_xcb() {
+    FpsPrinter fps_printer;
+
     xcb_flush(connection);
 
     while (!quit) {
@@ -2936,6 +2969,8 @@ void Demo::run_xcb() {
         if (frameCount != UINT32_MAX && curFrame == frameCount) {
             quit = true;
         }
+
+        fps_printer.Frame();
     }
 }
 
@@ -2973,6 +3008,8 @@ void Demo::create_xcb_window() {
 #elif defined(VK_USE_PLATFORM_WAYLAND_KHR)
 
 void Demo::run() {
+    FpsPrinter fps_printer;
+
     while (!quit) {
         if (pause) {
             if (wl_display_dispatch(display) < 0) {
@@ -2990,6 +3027,7 @@ void Demo::run() {
                 }
             }
         }
+        fps_printer.Frame();
     }
 }
 
@@ -3301,38 +3339,21 @@ void Demo::create_imagepipe_view() {
 #endif
 
 void Demo::run() {
-    uint32_t num_frames = 60;
-    uint32_t elapsed_frames = 0;
-    static const float kMsPerSec = 1000;
-
-    double total_ms = 0;
-    auto t0 = std::chrono::high_resolution_clock::now();
+    FpsPrinter fps_printer;
 
     while (!quit) {
 #if FUCHSIA_USE_SCENIC
         if (loop.RunUntilIdle() != ZX_OK) break;
 #endif
-        auto t1 = std::chrono::high_resolution_clock::now();
-        std::chrono::duration<double, std::milli> elapsed = t1 - t0;
-        total_ms += elapsed.count();
-        t0 = t1;
-
-        if (elapsed_frames && (elapsed_frames % num_frames) == 0) {
-            float fps = static_cast<float>(num_frames / (total_ms / kMsPerSec));
-            printf("Framerate average for last %u frames: %f frames per second\n", num_frames, fps);
-            fflush(stdout);
-            total_ms = 0;
-            // attempt to log once per second
-            num_frames = static_cast<uint32_t>(fps);
-            elapsed_frames = 0;
-        }
 
         draw();
-
         curFrame++;
-        elapsed_frames++;
 
-        if (frameCount != UINT32_MAX && curFrame == frameCount) quit = true;
+        if (frameCount != UINT32_MAX && curFrame == frameCount) {
+            quit = true;
+        }
+
+        fps_printer.Frame();
     }
 }
 
