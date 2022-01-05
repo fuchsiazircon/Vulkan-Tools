@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d63961_ed1f753c",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-01-05T18:11:15Z",
+      "side": 1,
+      "message": "Also remove these",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 115
+      },
+      "revId": "ef61f1838eb890b4575ba1bc81ff45791774852b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
