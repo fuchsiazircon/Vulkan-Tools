@@ -470,15 +470,15 @@ static const zxdg_toplevel_v6_listener toplevel_listener = {handle_toplevel_conf
 
 #else
 
-static void handle_ping(void *data, wl_shell_surface *shell_surface, uint32_t serial) {
-    wl_shell_surface_pong(shell_surface, serial);
-}
+// static void handle_ping(void *data, wl_shell_surface *shell_surface, uint32_t serial) {
+//     wl_shell_surface_pong(shell_surface, serial);
+// }
 
-static void handle_configure(void *data, wl_shell_surface *shell_surface, uint32_t edges, int32_t width, int32_t height) {}
+// static void handle_configure(void *data, wl_shell_surface *shell_surface, uint32_t edges, int32_t width, int32_t height) {}
 
-static void handle_popup_done(void *data, wl_shell_surface *shell_surface) {}
+// static void handle_popup_done(void *data, wl_shell_surface *shell_surface) {}
 
-static const wl_shell_surface_listener shell_surface_listener = {handle_ping, handle_configure, handle_popup_done};
+// static const wl_shell_surface_listener shell_surface_listener = {handle_ping, handle_configure, handle_popup_done};
 
 static void handle_surface_configure(void *data, xdg_surface *xdg_surface, uint32_t serial) {
     Demo *demo = (Demo *)data;
@@ -3113,9 +3113,9 @@ void Demo::create_window() {
         zxdg_toplevel_decoration_v1_set_mode(toplevel_decoration, ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE);
     }
 
-    wl_shell_surface_add_listener(shell_surface, &shell_surface_listener, this);
-    wl_shell_surface_set_toplevel(shell_surface);
-    wl_shell_surface_set_title(shell_surface, APP_SHORT_NAME);
+    // wl_shell_surface_add_listener(shell_surface, &shell_surface_listener, this);
+    // wl_shell_surface_set_toplevel(shell_surface);
+    // wl_shell_surface_set_title(shell_surface, APP_SHORT_NAME);
 #endif // USE_XDG_SHELL_UNSTABLE
 
     wl_surface_commit(window);
