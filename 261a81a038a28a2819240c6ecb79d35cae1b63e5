@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3985948b_7d482dda",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-01-05T00:23:01Z",
+      "side": 1,
+      "message": "Let\u0027s rename this to USE_XDG_SHELL_UNSTABLE. Also as a check, does the code compile without this define?",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "261a81a038a28a2819240c6ecb79d35cae1b63e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
