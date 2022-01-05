@@ -192,11 +192,10 @@ config("cube_wayland_config") {
 }
 
 executable("cube-wayland") {
-  defines = [ "USE_XDG_SHELL_UNSTABLE=1" ]
-
   sources = [
     "cube.cpp",
-    "xdg-shell-unstable-v6.c",
+    "xdg-shell.c",
+    "xdg-decoration.c",
   ]
 
   configs += [
