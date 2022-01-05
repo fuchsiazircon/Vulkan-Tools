@@ -22,6 +22,30 @@
       },
       "revId": "0e394b578ab5d49c2a59fed65877c46dafb55421",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a7d590_1cb8950f",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2022-01-05T18:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bd66436_7d0f6d29",
+      "range": {
+        "startLine": 3116,
+        "startChar": 4,
+        "endLine": 3118,
+        "endChar": 30
+      },
+      "revId": "0e394b578ab5d49c2a59fed65877c46dafb55421",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
