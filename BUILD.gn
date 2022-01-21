@@ -98,6 +98,7 @@ if (!is_android) {
       "-Wno-implicit-fallthrough",
       "-Wno-missing-field-initializers",
       "-Wno-extra-semi",
+      "-Wno-ambiguous-reversed-operator",
     ]
   }
 
