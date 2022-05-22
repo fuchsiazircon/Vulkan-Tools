@@ -16,7 +16,6 @@ import("//build/compiled_action.gni")
 import("//build/components/fuchsia_package_with_single_component.gni")
 import("//build_overrides/vulkan_tools.gni")
 import("//src/lib/vulkan/layers.gni")
-import("//src/sys/component_index/component_index.gni")
 
 group("cube") {
   testonly = true
@@ -27,17 +26,11 @@ group("cube") {
   ]
 }
 
-add_to_component_index("fb-component-index") {
-  package_name = "vkcube-on-fb"
-  manifest = "meta/vkcube-on-fb.cmx"
-}
-
 fuchsia_package_with_single_component("vkcube-on-fb") {
   testonly = true
 
   deps = [
     ":cube-fb",
-    ":fb-component-index",
     "//src/lib/vulkan/swapchain:image_pipe_swapchain_fb_layer",
     "//src/lib/vulkan/validation_layers",
   ]
@@ -46,17 +39,11 @@ fuchsia_package_with_single_component("vkcube-on-fb") {
   manifest = "fuchsia/meta/vkcube-on-fb.cmx"
 }
 
-add_to_component_index("scenic-component-index") {
-  package_name = "vkcube-on-scenic"
-  manifest = "meta/vkcube-on-scenic.cmx"
-}
-
 fuchsia_package_with_single_component("vkcube-on-scenic") {
   testonly = true
 
   deps = [
     ":cube-scenic",
-    ":scenic-component-index",
     "//src/lib/vulkan/swapchain:image_pipe_swapchain_layer",
     "//src/lib/vulkan/validation_layers",
   ]
@@ -65,17 +52,11 @@ fuchsia_package_with_single_component("vkcube-on-scenic") {
   manifest = "fuchsia/meta/vkcube-on-scenic.cmx"
 }
 
-add_to_component_index("skip-present-component-index") {
-  package_name = "vkcube-skip-present"
-  manifest = "meta/vkcube-skip-present.cmx"
-}
-
 fuchsia_package_with_single_component("vkcube-skip-present") {
   testonly = true
 
   deps = [
     ":cube-skip-present",
-    ":skip-present-component-index",
     "//src/lib/vulkan/swapchain:image_pipe_swapchain_fb_skip_present_layer",
     "//src/lib/vulkan/validation_layers",
   ]
