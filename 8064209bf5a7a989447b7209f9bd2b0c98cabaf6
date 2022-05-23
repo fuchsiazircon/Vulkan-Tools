@@ -16,6 +16,24 @@
       "message": "We\u0027ll need to update the vkcube-on-fb documentation at docs/development/graphics/magma/concepts/contributing.md first",
       "revId": "8064209bf5a7a989447b7209f9bd2b0c98cabaf6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21f0478_ce653af3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2022-05-23T17:23:01Z",
+      "side": 1,
+      "message": "Nice catch.\nhttps://fuchsia-review.googlesource.com/c/fuchsia/+/682482/",
+      "parentUuid": "a6ea3098_4fdd148a",
+      "revId": "8064209bf5a7a989447b7209f9bd2b0c98cabaf6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
