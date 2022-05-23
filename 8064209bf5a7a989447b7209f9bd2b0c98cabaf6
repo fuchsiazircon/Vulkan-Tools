@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ea3098_4fdd148a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2022-05-23T15:45:45Z",
+      "side": 1,
+      "message": "We\u0027ll need to update the vkcube-on-fb documentation at docs/development/graphics/magma/concepts/contributing.md first",
+      "revId": "8064209bf5a7a989447b7209f9bd2b0c98cabaf6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
