@@ -39,6 +39,19 @@ fuchsia_package_with_single_component("vkcube-on-fb") {
   manifest = "fuchsia/meta/vkcube-on-fb.cmx"
 }
 
+fuchsia_package_with_single_component("vkcube-on-fb-cfv2") {
+  testonly = true
+
+  deps = [
+    ":cube-fb",
+    "//src/lib/vulkan/swapchain:image_pipe_swapchain_fb_layer",
+    "//src/lib/vulkan/validation_layers",
+  ]
+
+  component_name = "vkcube-on-fb"
+  manifest = "fuchsia/meta/vkcube-on-fb.cml"
+}
+
 fuchsia_package_with_single_component("vkcube-on-scenic") {
   testonly = true
 
