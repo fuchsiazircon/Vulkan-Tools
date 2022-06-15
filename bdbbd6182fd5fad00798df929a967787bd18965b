@@ -33,6 +33,24 @@
       "message": "Could you also make a vkcube-on-fb-protected that also passes the \"--protected_output\" flag?",
       "revId": "bdbbd6182fd5fad00798df929a967787bd18965b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fbe54b_6cb32ad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22929
+      },
+      "writtenOn": "2022-06-15T19:13:44Z",
+      "side": 1,
+      "message": "I skimmed the docs again, and I don\u0027t see a way to pass switches to CFv1 or v2 components in a GN target.\n\nAlso `cube.cpp` doesn\u0027t appear to have a compile-time #define that enables protected output.\n\nThe forthcoming `ffx component explore` enhancement will allow us to launch CFv2 components in a shell-like environment.\n\nfxrev.dev/675646\n\nLet me know if you have a workaround or if I\u0027m missing how to pass arguments.",
+      "parentUuid": "fcab43db_6382573e",
+      "revId": "bdbbd6182fd5fad00798df929a967787bd18965b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
