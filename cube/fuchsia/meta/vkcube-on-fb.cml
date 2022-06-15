@@ -1,0 +1,19 @@
+{
+    "include": [
+        "syslog/client.shard.cml",
+        "vulkan/client.shard.cml"
+    ],
+    "program": {
+        "binary": "bin/vkcube-on-fb",
+        "forward_stderr_to": "log",
+        "forward_stdout_to": "log",
+        "runner": "elf"
+    },
+    use: [
+        {
+            directory: "dev-display-controller",
+            rights: [ "rw*" ],
+            path: "/dev/class/display-controller",
+        },
+    ],
+}
