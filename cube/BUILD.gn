@@ -21,6 +21,8 @@ group("cube") {
   testonly = true
   deps = [
     ":vkcube-on-fb",
+    ":vkcube-on-fb-cfv2",
+    ":vkcube-on-fb-protected",
     ":vkcube-on-scenic",
     ":vkcube-skip-present",
   ]
@@ -37,6 +39,32 @@ fuchsia_package_with_single_component("vkcube-on-fb") {
 
   component_name = "vkcube-on-fb"
   manifest = "fuchsia/meta/vkcube-on-fb.cmx"
+}
+
+fuchsia_package_with_single_component("vkcube-on-fb-cfv2") {
+  testonly = true
+
+  deps = [
+    ":cube-fb",
+    "//src/lib/vulkan/swapchain:image_pipe_swapchain_fb_layer",
+    "//src/lib/vulkan/validation_layers",
+  ]
+
+  component_name = "vkcube-on-fb-cfv2"
+  manifest = "fuchsia/meta/vkcube-on-fb.cml"
+}
+
+fuchsia_package_with_single_component("vkcube-on-fb-protected") {
+  testonly = true
+
+  deps = [
+    ":cube-fb",
+    "//src/lib/vulkan/swapchain:image_pipe_swapchain_fb_layer",
+    "//src/lib/vulkan/validation_layers",
+  ]
+
+  component_name = "vkcube-on-fb-protected"
+  manifest = "fuchsia/meta/vkcube-on-fb-protected.cml"
 }
 
 fuchsia_package_with_single_component("vkcube-on-scenic") {
