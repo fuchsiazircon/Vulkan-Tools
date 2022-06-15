@@ -51,6 +51,24 @@
       "parentUuid": "fcab43db_6382573e",
       "revId": "bdbbd6182fd5fad00798df929a967787bd18965b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b3b8bb_ca98a104",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2022-06-15T19:41:07Z",
+      "side": 1,
+      "message": "In the component manifest you can set command-line arguments: https://fuchsia.dev/fuchsia-src/concepts/components/v2/elf_runner?hl\u003den#arguments",
+      "parentUuid": "91fbe54b_6cb32ad5",
+      "revId": "bdbbd6182fd5fad00798df929a967787bd18965b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
