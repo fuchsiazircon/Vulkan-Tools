@@ -16,6 +16,23 @@
       "message": "I think it makes sense to land the `cfv2` changes first then delete and rename when we\u0027re ready. OK?",
       "revId": "bdbbd6182fd5fad00798df929a967787bd18965b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcab43db_6382573e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2022-06-15T17:15:17Z",
+      "side": 1,
+      "message": "Could you also make a vkcube-on-fb-protected that also passes the \"--protected_output\" flag?",
+      "revId": "bdbbd6182fd5fad00798df929a967787bd18965b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
