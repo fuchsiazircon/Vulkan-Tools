@@ -109,8 +109,8 @@ executable("cube-scenic") {
 
   sources = [
     "cube.cpp",
-    "fuchsia/imagepipe_view.cpp",
-    "fuchsia/imagepipe_view.h",
+    "fuchsia/flatland_view.cpp",
+    "fuchsia/flatland_view.h",
   ]
 
   configs += [ ":cube_config" ]
@@ -183,8 +183,8 @@ config("cube_wayland_config") {
 executable("cube-wayland") {
   sources = [
     "cube.cpp",
-    "xdg-shell.c",
     "xdg-decoration.c",
+    "xdg-shell.c",
   ]
 
   configs += [

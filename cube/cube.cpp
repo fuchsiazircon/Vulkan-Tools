@@ -23,30 +23,31 @@
 #include <X11/Xutil.h>
 #elif defined(VK_USE_PLATFORM_WAYLAND_KHR)
 #include <linux/input.h>
-#include "xdg-shell-client-header.h"
+
 #include "xdg-decoration-client-header.h"
+#include "xdg-shell-client-header.h"
 #elif defined(VK_USE_PLATFORM_FUCHSIA) && FUCHSIA_USE_SCENIC
 #include <lib/async-loop/cpp/loop.h>
 #include <lib/async-loop/default.h>
 #include <lib/zx/channel.h>
-
-#include "fuchsia/imagepipe_view.h"
+#include <src/lib/vulkan/flatland_view/flatland_view.h>  // nogncheck
 #endif
 
 #include <cassert>
 #include <cinttypes>
+#include <csignal>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include <csignal>
 #include <iostream>
-#include <sstream>
 #include <memory>
+#include <sstream>
 
 #define VULKAN_HPP_NO_EXCEPTIONS
 #define VULKAN_HPP_TYPESAFE_CONVERSION
-#include <vulkan/vulkan.hpp>
 #include <vulkan/vk_sdk_platform.h>
+
+#include <vulkan/vulkan.hpp>
 
 #include "linmath.h"
 
@@ -275,7 +276,7 @@ struct Demo {
     vk::Result create_display_surface();
     void run_display();
 #elif defined(VK_USE_PLATFORM_FUCHSIA)
-    void create_imagepipe_view();
+    void create_flatland_view();
     vk::Result create_imagepipe_surface();
     void run();
 #endif
@@ -315,11 +316,11 @@ struct Demo {
 #elif defined(VK_USE_PLATFORM_METAL_EXT)
     void *caMetalLayer;
 #elif defined(VK_USE_PLATFORM_FUCHSIA) && FUCHSIA_USE_SCENIC
-    zx::channel image_pipe_handle;
+    zx::channel view_creation_token_handle;
     async::Loop loop;
     std::unique_ptr<sys::ComponentContext> context;
-    std::unique_ptr<ImagePipeViewProviderService> view_provider_service;
-    std::unique_ptr<ImagePipeView> imagepipe_view;
+    std::unique_ptr<FlatlandViewProviderService> view_provider_service;
+    std::unique_ptr<FlatlandView> flatland_view;
 #endif
 
     vk::SurfaceKHR surface;
@@ -476,7 +477,8 @@ static void pointer_handle_axis(void *data, struct wl_pointer *wl_pointer, uint3
 static void pointer_handle_frame(void *data, struct wl_pointer *wl_pointer) {}
 
 static const struct wl_pointer_listener pointer_listener = {
-    pointer_handle_enter, pointer_handle_leave, pointer_handle_motion, pointer_handle_button, pointer_handle_axis, pointer_handle_frame,
+    pointer_handle_enter,  pointer_handle_leave, pointer_handle_motion,
+    pointer_handle_button, pointer_handle_axis,  pointer_handle_frame,
 };
 
 static void keyboard_handle_keymap(void *data, struct wl_keyboard *keyboard, uint32_t format, int fd, uint32_t size) {}
@@ -887,7 +889,8 @@ void Demo::draw() {
         vk::SurfaceCapabilitiesKHR surfCapabilities;
         result = gpu.getSurfaceCapabilitiesKHR(surface, &surfCapabilities);
         VERIFY(result == vk::Result::eSuccess);
-        if (surfCapabilities.currentExtent.width != static_cast<uint32_t>(width) || surfCapabilities.currentExtent.height != static_cast<uint32_t>(height)) {
+        if (surfCapabilities.currentExtent.width != static_cast<uint32_t>(width) ||
+            surfCapabilities.currentExtent.height != static_cast<uint32_t>(height)) {
             resize();
         }
     } else if (result == vk::Result::eErrorSurfaceLostKHR) {
@@ -1559,7 +1562,9 @@ void Demo::create_surface() {
     {
         auto createInfo = vk::ImagePipeSurfaceCreateInfoFUCHSIA();
 #if FUCHSIA_USE_SCENIC
-        createInfo.setImagePipeHandle(image_pipe_handle.release());
+        // We are using ImagePipeSurface here, but it is being migrated to Flatland and the handle parameter is Flatland's
+        // ViewCreationToken during this process.
+        createInfo.setImagePipeHandle(view_creation_token_handle.release());
 #endif
 
         auto result = inst.createImagePipeSurfaceFUCHSIA(&createInfo, nullptr, &surface);
@@ -3226,35 +3231,32 @@ void Demo::run_display() {
 #elif defined(__Fuchsia__)
 
 #if FUCHSIA_USE_SCENIC
-void Demo::create_imagepipe_view() {
-    if (imagepipe_view) return;
+void Demo::create_flatland_view() {
+    if (flatland_view) return;
 
     context = sys::ComponentContext::CreateAndServeOutgoingDirectory();
 
-    ImagePipeViewProviderService::CreateViewCallback create_view_callback = [this](fuchsia::ui::views::ViewToken view_token,
-                                                                                   fuchsia::ui::views::ViewRefControl control_ref,
-                                                                                   fuchsia::ui::views::ViewRef view_ref) {
-        auto resize_callback = [this](float width, float height) {
-            this->width = static_cast<uint32_t>(width);
-            this->height = static_cast<uint32_t>(height);
+    FlatlandViewProviderService::CreateView2Callback create_view_callback = [this](fuchsia::ui::app::CreateView2Args args) {
+        auto resize_callback = [this](uint32_t width, uint32_t height) {
+            this->width = width;
+            this->height = height;
             if (prepared) {
                 resize();
             }
         };
 
-        imagepipe_view = ImagePipeView::Create(context.get(), std::move(view_token), std::move(control_ref), std::move(view_ref),
-                                               resize_callback);
-        if (!imagepipe_view) ERR_EXIT("Failed to created ImagePipeView", "create_imagepipe_view failure");
+        flatland_view = FlatlandView::Create(context.get(), std::move(*args.mutable_view_creation_token()), resize_callback);
+        if (!flatland_view) ERR_EXIT("Failed to created FlatlandView", "create_flatland_view failure");
 
-        image_pipe_handle = imagepipe_view->TakeImagePipeChannel();
+        view_creation_token_handle = flatland_view->TakeChildViewCreationToken();
     };
 
-    view_provider_service = std::make_unique<ImagePipeViewProviderService>(context.get(), std::move(create_view_callback));
+    view_provider_service = std::make_unique<FlatlandViewProviderService>(context.get(), std::move(create_view_callback));
 
     zx_status_t loop_status = ZX_OK;
 
     // Run message loop until view has been created.
-    while (!quit && !imagepipe_view && loop_status == ZX_OK) {
+    while (!quit && !flatland_view && loop_status == ZX_OK) {
         loop_status = loop.RunUntilIdle();
     }
 }
@@ -3455,7 +3457,7 @@ int main(int argc, char **argv) {
 #elif defined(VK_USE_PLATFORM_WAYLAND_KHR)
     demo.create_window();
 #elif defined(VK_USE_PLATFORM_FUCHSIA) && FUCHSIA_USE_SCENIC
-    demo.create_imagepipe_view();
+    demo.create_flatland_view();
 #elif defined(VK_USE_PLATFORM_DIRECTFB_EXT)
     demo.create_directfb_window();
 #endif
