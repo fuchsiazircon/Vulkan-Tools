@@ -475,7 +475,8 @@ static void pointer_handle_axis(void *data, struct wl_pointer *wl_pointer, uint3
 static void pointer_handle_frame(void *data, struct wl_pointer *wl_pointer) {}
 
 static const struct wl_pointer_listener pointer_listener = {
-    pointer_handle_enter, pointer_handle_leave, pointer_handle_motion, pointer_handle_button, pointer_handle_axis, pointer_handle_frame,
+    pointer_handle_enter,  pointer_handle_leave, pointer_handle_motion,
+    pointer_handle_button, pointer_handle_axis,  pointer_handle_frame,
 };
 
 static void keyboard_handle_keymap(void *data, struct wl_keyboard *keyboard, uint32_t format, int fd, uint32_t size) {}
@@ -886,7 +887,8 @@ void Demo::draw() {
         vk::SurfaceCapabilitiesKHR surfCapabilities;
         result = gpu.getSurfaceCapabilitiesKHR(surface, &surfCapabilities);
         VERIFY(result == vk::Result::eSuccess);
-        if (surfCapabilities.currentExtent.width != static_cast<uint32_t>(width) || surfCapabilities.currentExtent.height != static_cast<uint32_t>(height)) {
+        if (surfCapabilities.currentExtent.width != static_cast<uint32_t>(width) ||
+            surfCapabilities.currentExtent.height != static_cast<uint32_t>(height)) {
             resize();
         }
     } else if (result == vk::Result::eErrorSurfaceLostKHR) {
@@ -3230,22 +3232,19 @@ void Demo::create_imagepipe_view() {
 
     context = sys::ComponentContext::CreateAndServeOutgoingDirectory();
 
-    ImagePipeViewProviderService::CreateViewCallback create_view_callback = [this](fuchsia::ui::views::ViewToken view_token,
-                                                                                   fuchsia::ui::views::ViewRefControl control_ref,
-                                                                                   fuchsia::ui::views::ViewRef view_ref) {
-        auto resize_callback = [this](float width, float height) {
-            this->width = static_cast<uint32_t>(width);
-            this->height = static_cast<uint32_t>(height);
+    ImagePipeViewProviderService::CreateView2Callback create_view_callback = [this](fuchsia::ui::app::CreateView2Args args) {
+        auto resize_callback = [this](uint32_t width, uint32_t height) {
+            this->width = width;
+            this->height = height;
             if (prepared) {
                 resize();
             }
         };
 
-        imagepipe_view = ImagePipeView::Create(context.get(), std::move(view_token), std::move(control_ref), std::move(view_ref),
-                                               resize_callback);
+        imagepipe_view = ImagePipeView::Create(context.get(), std::move(*args.mutable_view_creation_token()), resize_callback);
         if (!imagepipe_view) ERR_EXIT("Failed to created ImagePipeView", "create_imagepipe_view failure");
 
-        image_pipe_handle = imagepipe_view->TakeImagePipeChannel();
+        image_pipe_handle = imagepipe_view->TakeChildViewCreationToken();
     };
 
     view_provider_service = std::make_unique<ImagePipeViewProviderService>(context.get(), std::move(create_view_callback));
