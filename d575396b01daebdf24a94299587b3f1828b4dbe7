@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e393c154_967e1ee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19887
+      },
+      "writtenOn": "2022-07-01T01:26:34Z",
+      "side": 1,
+      "message": "PTAL. This is in conjunction with the CL below.\nhttps://fuchsia-review.googlesource.com/c/fuchsia/+/694188",
+      "revId": "d575396b01daebdf24a94299587b3f1828b4dbe7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
