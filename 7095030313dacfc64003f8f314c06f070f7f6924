@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6d5a96_9615b8ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5295
+      },
+      "writtenOn": "2022-07-02T06:37:04Z",
+      "side": 1,
+      "message": "Looks good, mostly nits.",
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1f56ed_9097d32d",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 5295
+      },
+      "writtenOn": "2022-07-02T06:37:04Z",
+      "side": 1,
+      "message": "What does `fx format-code` think about this?  Or maybe formatting did it, to align the names on each line?  That\u0027s cool!",
+      "range": {
+        "startLine": 478,
+        "startChar": 26,
+        "endLine": 478,
+        "endChar": 27
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6239c6_9600558d",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3235,
+      "author": {
+        "id": 5295
+      },
+      "writtenOn": "2022-07-02T06:37:04Z",
+      "side": 1,
+      "message": "This looks strange, please run `fx format-code` again.",
+      "range": {
+        "startLine": 3235,
+        "startChar": 102,
+        "endLine": 3235,
+        "endChar": 124
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83622962_29f3c580",
+        "filename": "cube/fuchsia/imagepipe_view.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5295
+      },
+      "writtenOn": "2022-07-02T06:37:04Z",
+      "side": 1,
+      "message": "// The first time that we receive layout information, create a viewport\n// using the token that was stashed during `Init()`.\n\nThe following might be a bit much, but you might add something like:\n\n// External code will attach a view to this viewport via the token obtained\n// from `TakeChildViewCreationToken()`.",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4149ae_1a10e08c",
+        "filename": "cube/fuchsia/imagepipe_view.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5295
+      },
+      "writtenOn": "2022-07-02T06:37:04Z",
+      "side": 1,
+      "message": "Is it possible that OnGetLayout() can be called rapidly enough that the available present credits could be exhausted?  I think you were maybe talking about this possibility in a meeting earlier this week.\n\nIf this is a possibility here, it should either be bulletproofed, or at least the possibility should be mentioned in a comment.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ea3f47_ecead99e",
+        "filename": "cube/fuchsia/imagepipe_view.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5295
+      },
+      "writtenOn": "2022-07-02T06:37:04Z",
+      "side": 1,
+      "message": "Log and/or comment more explicitly that this is a Gfx ViewProvider method, and only Flatland is supported.",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 24
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48730e6a_3b8298e4",
+        "filename": "cube/fuchsia/imagepipe_view.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5295
+      },
+      "writtenOn": "2022-07-02T06:37:04Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aeee764_1824fe1e",
+        "filename": "cube/fuchsia/imagepipe_view.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5295
+      },
+      "writtenOn": "2022-07-02T06:37:04Z",
+      "side": 1,
+      "message": "This should probably be renamed to FlatlandView.",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b429675b_11715889",
+        "filename": "cube/fuchsia/imagepipe_view.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5295
+      },
+      "writtenOn": "2022-07-02T06:37:04Z",
+      "side": 1,
+      "message": "DCHECK or CHECK that it hasn\u0027t already been taken?  Or alternatively, could do this at the call-site.",
+      "range": {
+        "startLine": 30,
+        "startChar": 47,
+        "endLine": 30,
+        "endChar": 92
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
