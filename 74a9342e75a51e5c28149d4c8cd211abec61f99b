@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c767e663_3f61149e",
+        "filename": "cube/fuchsia/meta/vkcube-on-fb-protected.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-07-07T18:51:17Z",
+      "side": 1,
+      "message": "Done. Also got rid of fuchsia.process.Launcher too, I don\u0027t think that\u0027s needed.",
+      "parentUuid": "b73bbf0b_136eee2d",
+      "revId": "74a9342e75a51e5c28149d4c8cd211abec61f99b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15e530f3_460db3ba",
@@ -35,6 +53,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "705ffc8c_7b693bc7",
+        "filename": "cube/fuchsia/meta/vkcube-on-fb.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-07-07T18:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15e530f3_460db3ba",
+      "revId": "74a9342e75a51e5c28149d4c8cd211abec61f99b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c87af295_c55ed0a4",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-07-07T18:23:13Z",
       "side": 1,
       "message": "fuchsia.vulkan.loader.Loader, fuchsia.sysmem.Allocator, and fuchsia.tracing.provider.Registry shouldn\u0027t be needed since they\u0027re included in the vulkan/client.shard.cml shard.",
+      "revId": "74a9342e75a51e5c28149d4c8cd211abec61f99b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64ca334_15edf06e",
+        "filename": "cube/fuchsia/meta/vkcube-skip-present.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-07-07T18:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c87af295_c55ed0a4",
       "revId": "74a9342e75a51e5c28149d4c8cd211abec61f99b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
