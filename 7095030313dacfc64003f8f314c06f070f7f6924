@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ff41d3_a076ee82",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 19887
+      },
+      "writtenOn": "2022-07-07T22:39:40Z",
+      "side": 1,
+      "message": "fx format-code did it. This folder seems have a different style.",
+      "parentUuid": "ae1f56ed_9097d32d",
+      "range": {
+        "startLine": 478,
+        "startChar": 26,
+        "endLine": 478,
+        "endChar": 27
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f6239c6_9600558d",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-02T06:37:04Z",
       "side": 1,
       "message": "This looks strange, please run `fx format-code` again.",
+      "range": {
+        "startLine": 3235,
+        "startChar": 102,
+        "endLine": 3235,
+        "endChar": 124
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7fe5b9e_b12fb253",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3235,
+      "author": {
+        "id": 19887
+      },
+      "writtenOn": "2022-07-07T22:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f6239c6_9600558d",
       "range": {
         "startLine": 3235,
         "startChar": 102,
@@ -87,6 +135,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c80d2ff_858619c6",
+        "filename": "cube/fuchsia/imagepipe_view.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 19887
+      },
+      "writtenOn": "2022-07-07T22:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83622962_29f3c580",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a4149ae_1a10e08c",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-02T06:37:04Z",
       "side": 1,
       "message": "Is it possible that OnGetLayout() can be called rapidly enough that the available present credits could be exhausted?  I think you were maybe talking about this possibility in a meeting earlier this week.\n\nIf this is a possibility here, it should either be bulletproofed, or at least the possibility should be mentioned in a comment.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a29fdb_63d865f4",
+        "filename": "cube/fuchsia/imagepipe_view.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 19887
+      },
+      "writtenOn": "2022-07-07T22:39:40Z",
+      "side": 1,
+      "message": "Added present count checking in the same way as the the CL on fuchsia.git.",
+      "parentUuid": "1a4149ae_1a10e08c",
       "range": {
         "startLine": 65,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f6a611_61f8ed30",
+        "filename": "cube/fuchsia/imagepipe_view.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 19887
+      },
+      "writtenOn": "2022-07-07T22:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50ea3f47_ecead99e",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 24
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48730e6a_3b8298e4",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-07-02T06:37:04Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a611fbd2_2f5e0ec2",
+        "filename": "cube/fuchsia/imagepipe_view.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 19887
+      },
+      "writtenOn": "2022-07-07T22:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48730e6a_3b8298e4",
       "range": {
         "startLine": 91,
         "startChar": 4,
@@ -179,6 +323,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2799f9_fb052887",
+        "filename": "cube/fuchsia/imagepipe_view.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 19887
+      },
+      "writtenOn": "2022-07-07T22:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aeee764_1824fe1e",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b429675b_11715889",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-07-02T06:37:04Z",
       "side": 1,
       "message": "DCHECK or CHECK that it hasn\u0027t already been taken?  Or alternatively, could do this at the call-site.",
+      "range": {
+        "startLine": 30,
+        "startChar": 47,
+        "endLine": 30,
+        "endChar": 92
+      },
+      "revId": "7095030313dacfc64003f8f314c06f070f7f6924",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68eabe9_0a47809c",
+        "filename": "cube/fuchsia/imagepipe_view.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 19887
+      },
+      "writtenOn": "2022-07-07T22:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b429675b_11715889",
       "range": {
         "startLine": 30,
         "startChar": 47,
