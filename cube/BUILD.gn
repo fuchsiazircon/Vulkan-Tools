@@ -13,7 +13,7 @@
 # limitations under the License.
 
 import("//build/compiled_action.gni")
-import("//build/components/fuchsia_package_with_single_component.gni")
+import("//build/components.gni")
 import("//build_overrides/vulkan_tools.gni")
 import("//src/lib/vulkan/layers.gni")
 
@@ -21,76 +21,56 @@ group("cube") {
   testonly = true
   deps = [
     ":vkcube-on-fb",
-    ":vkcube-on-fb-cfv2",
     ":vkcube-on-fb-protected",
     ":vkcube-on-scenic",
     ":vkcube-skip-present",
   ]
 }
 
-fuchsia_package_with_single_component("vkcube-on-fb") {
-  testonly = true
-
+fuchsia_test_component("vkcube-on-fb-component") {
   deps = [
     ":cube-fb",
     "//src/lib/vulkan/swapchain:image_pipe_swapchain_fb_layer",
     "//src/lib/vulkan/validation_layers",
   ]
-
-  component_name = "vkcube-on-fb"
-  manifest = "fuchsia/meta/vkcube-on-fb.cmx"
-}
-
-fuchsia_package_with_single_component("vkcube-on-fb-cfv2") {
-  testonly = true
-
-  deps = [
-    ":cube-fb",
-    "//src/lib/vulkan/swapchain:image_pipe_swapchain_fb_layer",
-    "//src/lib/vulkan/validation_layers",
-  ]
-
-  component_name = "vkcube-on-fb-cfv2"
   manifest = "fuchsia/meta/vkcube-on-fb.cml"
 }
 
-fuchsia_package_with_single_component("vkcube-on-fb-protected") {
-  testonly = true
+fuchsia_test_package("vkcube-on-fb") {
+  test_components = [ ":vkcube-on-fb-component" ]
+}
 
+fuchsia_test_component("vkcube-on-fb-protected-component") {
   deps = [
     ":cube-fb",
     "//src/lib/vulkan/swapchain:image_pipe_swapchain_fb_layer",
     "//src/lib/vulkan/validation_layers",
   ]
 
-  component_name = "vkcube-on-fb-protected"
   manifest = "fuchsia/meta/vkcube-on-fb-protected.cml"
 }
 
-fuchsia_package_with_single_component("vkcube-on-scenic") {
-  testonly = true
-
-  deps = [
-    ":cube-scenic",
-    "//src/lib/vulkan/swapchain:image_pipe_swapchain_layer",
-    "//src/lib/vulkan/validation_layers",
-  ]
-
-  component_name = "vkcube-on-scenic"
-  manifest = "fuchsia/meta/vkcube-on-scenic.cmx"
+fuchsia_test_package("vkcube-on-fb-protected") {
+  test_components = [ ":vkcube-on-fb-protected-component" ]
 }
 
-fuchsia_package_with_single_component("vkcube-skip-present") {
-  testonly = true
-
+fuchsia_test_component("vkcube-skip-present-component") {
   deps = [
     ":cube-skip-present",
     "//src/lib/vulkan/swapchain:image_pipe_swapchain_fb_skip_present_layer",
     "//src/lib/vulkan/validation_layers",
   ]
 
-  component_name = "vkcube-skip-present"
-  manifest = "fuchsia/meta/vkcube-skip-present.cmx"
+  manifest = "fuchsia/meta/vkcube-skip-present.cml"
+}
+
+fuchsia_test_package("vkcube-skip-present") {
+  test_components = [ ":vkcube-skip-present-component" ]
+}
+
+# TODO(fxbug.dev/103989) - make a component and package
+group("vkcube-on-scenic") {
+  deps = [ ":cube-scenic" ]
 }
 
 config("cube_config") {
