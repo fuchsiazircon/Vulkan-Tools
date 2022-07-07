@@ -1,16 +1,26 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 {
     include: [
+        "sys/testing/system-test.shard.cml",
+        "sys/testing/elf_test_runner.shard.cml",
         "syslog/client.shard.cml",
         "vulkan/client.shard.cml",
     ],
     program: {
-        runner: "elf",
         binary: "bin/vkcube-on-fb",
         args: [ "--protected_output" ],
-        forward_stderr_to: "log",
-        forward_stdout_to: "log",
     },
     use: [
+        {
+            protocol: [
+                "fuchsia.process.Launcher",
+                "fuchsia.sysmem.Allocator",
+                "fuchsia.tracing.provider.Registry",
+                "fuchsia.vulkan.loader.Loader",
+            ],
+        },
         {
             directory: "dev-display-controller",
             rights: [ "rw*" ],
