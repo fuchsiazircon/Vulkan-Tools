@@ -29,7 +29,8 @@
 #include <lib/async-loop/cpp/loop.h>
 #include <lib/async-loop/default.h>
 #include <lib/zx/channel.h>
-#include <src/lib/vulkan/imagepipe_view/imagepipe_view.h>  // nogncheck
+
+#include "fuchsia/imagepipe_view.h"
 #endif
 
 #include <cassert>
