@@ -54,6 +54,35 @@ fuchsia_test_package("vkcube-on-fb-protected") {
   test_components = [ ":vkcube-on-fb-protected-component" ]
 }
 
+fuchsia_component("vkcube-on-scenic-component") {
+  component_name = "vkcube-on-scenic"
+  deps = [
+    ":cube-scenic",
+    "//src/lib/vulkan/swapchain:image_pipe_swapchain_layer",
+    "//src/lib/vulkan/validation_layers",
+  ]
+
+  manifest = "fuchsia/meta/vkcube-on-scenic.cml"
+}
+
+fuchsia_component("vkcube-on-scenic-protected-component") {
+  component_name = "vkcube-on-scenic-protected"
+  deps = [
+    ":cube-scenic",
+    "//src/lib/vulkan/swapchain:image_pipe_swapchain_layer",
+    "//src/lib/vulkan/validation_layers",
+  ]
+
+  manifest = "fuchsia/meta/vkcube-on-scenic-protected.cml"
+}
+
+fuchsia_package("vkcube-on-scenic") {
+  deps = [
+    ":vkcube-on-scenic-component",
+    ":vkcube-on-scenic-protected-component"
+  ]
+}
+
 fuchsia_test_component("vkcube-skip-present-component") {
   deps = [
     ":cube-skip-present",
@@ -66,11 +95,6 @@ fuchsia_test_component("vkcube-skip-present-component") {
 
 fuchsia_test_package("vkcube-skip-present") {
   test_components = [ ":vkcube-skip-present-component" ]
-}
-
-# TODO(fxbug.dev/103989) - make a component and package
-group("vkcube-on-scenic") {
-  deps = [ ":cube-scenic" ]
 }
 
 config("cube_config") {
