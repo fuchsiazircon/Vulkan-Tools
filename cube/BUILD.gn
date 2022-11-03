@@ -112,6 +112,7 @@ config("cube_config") {
   defines = [
     "CUBE_FRAG_INC=\"$cube_frag_inc_rebased\"",
     "CUBE_VERT_INC=\"$cube_vert_inc_rebased\"",
+    "VULKAN_HPP_NO_NODISCARD_WARNINGS",
   ]
 
   include_dirs = [ root_build_dir ]
