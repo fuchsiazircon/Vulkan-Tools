@@ -15,7 +15,7 @@
     use: [
         {
             directory: "dev-display-coordinator",
-            rights: [ "rw*" ],
+            rights: [ "r*" ],
             path: "/dev/class/display-coordinator",
         },
     ],
