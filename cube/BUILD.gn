@@ -38,6 +38,10 @@ fuchsia_test_component("vkcube-on-fb-component") {
 
 fuchsia_test_package("vkcube-on-fb") {
   test_components = [ ":vkcube-on-fb-component" ]
+  test_specs = {
+    # vkcube runs forever, so only run manually.
+    environments = []
+  }
 }
 
 fuchsia_test_component("vkcube-on-fb-protected-component") {
@@ -52,6 +56,10 @@ fuchsia_test_component("vkcube-on-fb-protected-component") {
 
 fuchsia_test_package("vkcube-on-fb-protected") {
   test_components = [ ":vkcube-on-fb-protected-component" ]
+  test_specs = {
+    # vkcube runs forever, so only run manually.
+    environments = []
+  }
 }
 
 fuchsia_component("vkcube-on-scenic-component") {
@@ -95,6 +103,10 @@ fuchsia_test_component("vkcube-skip-present-component") {
 
 fuchsia_test_package("vkcube-skip-present") {
   test_components = [ ":vkcube-skip-present-component" ]
+  test_specs = {
+    # vkcube runs forever, so only run manually.
+    environments = []
+  }
 }
 
 config("cube_config") {
