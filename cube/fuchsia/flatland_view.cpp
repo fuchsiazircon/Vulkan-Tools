@@ -67,7 +67,7 @@ void FlatlandView::OnGetLayout(fuchsia::ui::composition::LayoutInfo info) {
 }
 
 void FlatlandView::OnFlatlandError(fuchsia::ui::composition::FlatlandError error) {
-    FX_LOGF(ERROR, kTag, "OnFlatlandError: %d", error);
+    FX_LOGF(ERROR, kTag, "OnFlatlandError: %d", static_cast<int>(error));
 }
 
 void FlatlandView::Present() {
