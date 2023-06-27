@@ -41,6 +41,7 @@ function findtool() {
 findtool aapt
 findtool zipalign
 findtool jarsigner
+findtool apksigner
 
 set -ev
 
@@ -48,10 +49,11 @@ DEMO_BUILD_DIR=$PWD/../cube/android
 echo DEMO_BUILD_DIR="${DEMO_BUILD_DIR}"
 
 function create_APK() {
-    aapt package -f -M AndroidManifest.xml -I "$ANDROID_SDK_HOME/platforms/android-23/android.jar" -S res -F bin/$1-unaligned.apk bin/libs
+    aapt package -f -M AndroidManifest.xml -I "$ANDROID_SDK_HOME/platforms/android-34/android.jar" -S res -F bin/$1-unaligned.apk bin/libs
     # update this logic to detect if key is already there.  If so, use it, otherwise create it.
-    jarsigner -verbose -keystore ~/.android/debug.keystore -storepass android -keypass android  bin/$1-unaligned.apk androiddebugkey
+    #jarsigner -verbose -keystore ~/.android/debug.keystore -storepass android -keypass android  bin/$1-unaligned.apk androiddebugkey
     zipalign -f 4 bin/$1-unaligned.apk bin/$1.apk
+    apksigner sign --ks ~/.android/debug.keystore  bin/$1.apk
 }
 
 ./update_external_sources_android.sh --no-build
