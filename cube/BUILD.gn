@@ -34,6 +34,7 @@ fuchsia_test_component("vkcube-on-fb-component") {
     "//src/lib/vulkan/validation_layers",
   ]
   manifest = "fuchsia/meta/vkcube-on-fb.cml"
+  test_type = "system"
 }
 
 fuchsia_test_package("vkcube-on-fb") {
@@ -52,6 +53,7 @@ fuchsia_test_component("vkcube-on-fb-protected-component") {
   ]
 
   manifest = "fuchsia/meta/vkcube-on-fb-protected.cml"
+  test_type = "system"
 }
 
 fuchsia_test_package("vkcube-on-fb-protected") {
@@ -99,6 +101,7 @@ fuchsia_test_component("vkcube-skip-present-component") {
   ]
 
   manifest = "fuchsia/meta/vkcube-skip-present.cml"
+  test_type = "system"
 }
 
 fuchsia_test_package("vkcube-skip-present") {
