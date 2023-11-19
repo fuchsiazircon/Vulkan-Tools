@@ -162,6 +162,7 @@ executable("cube-scenic") {
     "//sdk/fidl/fuchsia.ui.gfx:fuchsia.ui.gfx_hlcpp",
     "//sdk/fidl/fuchsia.ui.scenic:fuchsia.ui.scenic_hlcpp",
     "//sdk/lib/sys/cpp",
+    "//sdk/lib/syslog/cpp",
     "//sdk/lib/ui/scenic/cpp",
     "//third_party/Vulkan-Loader:libvulkan",
     "//zircon/system/ulib/async-loop:async-loop-cpp",
