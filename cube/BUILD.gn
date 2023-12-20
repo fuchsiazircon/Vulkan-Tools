@@ -149,7 +149,10 @@ executable("vkcube") {
     "fuchsia/flatland_view.h",
   ]
 
-  configs += [ ":cube_config" ]
+  configs += [
+    ":cube_config",
+    "//third_party/volk:volk_config",
+  ]
 
   deps = [
     ":glslang_frag",

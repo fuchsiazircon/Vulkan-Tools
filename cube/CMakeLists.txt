@@ -229,7 +229,12 @@ elseif (ANDROID)
 
     add_subdirectory(android)
 
+<<<<<<< HEAD
 elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
+=======
+    target_link_libraries(vkcube PRIVATE Vulkan::Headers volk::volk_headers)
+elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD")
+>>>>>>> 62c4f8f7 (cube: Use volk to load functions)
     add_executable(vkcube)
     target_sources(vkcube PRIVATE
         cube.c
@@ -259,6 +264,10 @@ elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
     if (NEED_RT)
         target_link_libraries(vkcube  rt)
     endif()
+<<<<<<< HEAD
+=======
+    target_link_libraries(vkcube PRIVATE Vulkan::Headers volk::volk_headers)
+>>>>>>> 62c4f8f7 (cube: Use volk to load functions)
 elseif(WIN32)
     add_executable(vkcube WIN32)
     target_sources(vkcube PRIVATE
@@ -268,16 +277,24 @@ elseif(WIN32)
         cube.vert.inc
         cube.frag.inc
     )
+<<<<<<< HEAD
+=======
+    target_link_libraries(vkcube PRIVATE Vulkan::Headers volk::volk_headers)
+>>>>>>> 62c4f8f7 (cube: Use volk to load functions)
 else()
     message(FATAL_ERROR "Unsupported Platform!")
 endif()
 
 target_compile_definitions(vkcube PRIVATE ${ENABLED_CUBE_PLATFORMS})
 target_include_directories(vkcube PRIVATE .)
+<<<<<<< HEAD
 target_link_libraries(vkcube  Vulkan::Headers volk::volk_headers)
+=======
+target_compile_definitions(vkcube PRIVATE VK_NO_PROTOTYPES)
+>>>>>>> 62c4f8f7 (cube: Use volk to load functions)
 
 if (ANDROID)
-    install(TARGETS vkcube DESTINATION ${CMAKE_INSTALL_LIBDIR})    
+    install(TARGETS vkcube DESTINATION ${CMAKE_INSTALL_LIBDIR})
 elseif(APPLE)
     # Keep RPATH so fixup_bundle can use it to find libraries
     set_target_properties(vkcube PROPERTIES INSTALL_RPATH_USE_LINK_PATH TRUE)
@@ -285,7 +302,7 @@ elseif(APPLE)
     # Fix up the library references to be self-contained within the bundle.
     install(CODE "
         include(BundleUtilities)
-        fixup_bundle(\${CMAKE_INSTALL_PREFIX}/cube/vkcube.app \"\" \"${Vulkan_LIBRARY_DIR}\")
+        fixup_bundle(\${CMAKE_INSTALL_PREFIX}/cube/vkcube.app \"\" \"\")
         ")
 else()
     install(TARGETS vkcube)
@@ -316,6 +333,7 @@ elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD")
                    ${PROJECT_SOURCE_DIR}/cube/cube.vert
                    ${PROJECT_SOURCE_DIR}/cube/cube.frag
                    cube.vert.inc
+<<<<<<< HEAD
                    cube.frag.inc)
     target_link_libraries(vkcubepp  Threads::Threads)
 
@@ -334,6 +352,12 @@ elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD")
     if(BUILD_WSI_DIRECTFB_SUPPORT)
         target_link_libraries(vkcubepp  PkgConfig::DirectFB)
     endif()
+=======
+                   cube.frag.inc
+                   ${OPTIONAL_WAYLAND_DATA_FILES})
+    target_link_libraries(vkcubepp Vulkan::Headers volk::volk_headers)
+    target_compile_definitions(vkcubepp PUBLIC ${CUBE_PLATFORM})
+>>>>>>> 62c4f8f7 (cube: Use volk to load functions)
 else()
     add_executable(vkcubepp
                    WIN32
@@ -342,9 +366,14 @@ else()
                    ${PROJECT_SOURCE_DIR}/cube/cube.frag
                    cube.vert.inc
                    cube.frag.inc)
+<<<<<<< HEAD
+=======
+    target_link_libraries(vkcubepp Vulkan::Headers volk::volk_headers)
+>>>>>>> 62c4f8f7 (cube: Use volk to load functions)
 endif()
 
 target_include_directories(vkcubepp PRIVATE .)
+<<<<<<< HEAD
 target_compile_definitions(vkcubepp PRIVATE ${ENABLED_CUBE_PLATFORMS})
 target_link_libraries(vkcubepp  Vulkan::Headers volk::volk_headers)
 
@@ -357,6 +386,9 @@ endif()
 if (WAYLAND_CLIENT_LINK_LIBRARIES)
     target_compile_definitions(vkcubepp PUBLIC "WAYLAND_LIBRARY=\"${WAYLAND_CLIENT_LINK_LIBRARIES}\"")
 endif()
+=======
+target_compile_definitions(vkcubepp PRIVATE VK_NO_PROTOTYPES)
+>>>>>>> 62c4f8f7 (cube: Use volk to load functions)
 
 if(APPLE)
     # Keep RPATH so fixup_bundle can use it to find libraries
@@ -365,8 +397,48 @@ if(APPLE)
     # Fix up the library references to be self-contained within the bundle.
     install(CODE "
         include(BundleUtilities)
-        fixup_bundle(\${CMAKE_INSTALL_PREFIX}/cube/vkcubepp.app \"\" \"${Vulkan_LIBRARY_DIR}\")
+        fixup_bundle(\${CMAKE_INSTALL_PREFIX}/cube/vkcubepp.app \"\" \"\")
         ")
 else()
     install(TARGETS vkcubepp)
 endif()
+<<<<<<< HEAD
+=======
+
+# ----------------------------------------------------------------------------
+# vkcube-wayland
+
+if (CMAKE_SYSTEM_NAME MATCHES "Linux|BSD")
+    if(BUILD_WSI_WAYLAND_SUPPORT AND EXISTS ${WAYLAND_PROTOCOLS_PATH}/unstable/xdg-decoration/xdg-decoration-unstable-v1.xml)
+        add_executable(vkcube-wayland)
+
+        target_sources(vkcube-wayland PRIVATE
+            cube.c
+            ${PROJECT_SOURCE_DIR}/cube/cube.vert
+            ${PROJECT_SOURCE_DIR}/cube/cube.frag
+            cube.vert.inc
+            cube.frag.inc
+            ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-code.c
+            ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-client-header.h
+            ${CMAKE_CURRENT_BINARY_DIR}/xdg-decoration-code.c
+            ${CMAKE_CURRENT_BINARY_DIR}/xdg-decoration-client-header.h
+        )
+        target_include_directories(vkcube-wayland PRIVATE
+            ${CMAKE_CURRENT_BINARY_DIR}
+            .
+        )
+        target_link_libraries(vkcube-wayland PRIVATE
+            Vulkan::Headers
+            volk::volk_headers
+            PkgConfig::WAYLAND_CLIENT
+        )
+        target_compile_definitions(vkcube-wayland PRIVATE VK_USE_PLATFORM_WAYLAND_KHR VK_NO_PROTOTYPES)
+        include(CheckLibraryExists)
+        CHECK_LIBRARY_EXISTS("rt" clock_gettime "" NEED_RT)
+        if (NEED_RT)
+            target_link_libraries(vkcube-wayland PRIVATE rt)
+        endif()
+        install(TARGETS vkcube-wayland)
+    endif()
+endif()
+>>>>>>> 62c4f8f7 (cube: Use volk to load functions)
