@@ -65,7 +65,7 @@ if(APPLE)
 endif()
 
 find_package(VulkanHeaders QUIET CONFIG)
-find_package(VulkanLoader QUIET CONFIG)
+find_package(volk QUIET CONFIG)
 
 include(GNUInstallDirs)
 
