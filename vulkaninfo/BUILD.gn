@@ -41,12 +41,18 @@ executable("vulkaninfo") {
     deps += [ "//third_party/Vulkan-Loader:libvulkan" ]
   }
 
-  configs += [ ":vulkaninfo_warnings" ]
+  configs += [
+    ":vulkaninfo_warnings",
+    "${volk_dir}:volk_config",
+  ]
   if (is_fuchsia) {
     configs -= [ "//build/config:no_exceptions" ]
   }
 
-  defines = [ "VK_ENABLE_BETA_EXTENSIONS" ]
+  defines = [
+    "VK_ENABLE_BETA_EXTENSIONS",
+    "VK_NO_PROTOTYPES",
+  ]
 }
 
 if (is_fuchsia) {
