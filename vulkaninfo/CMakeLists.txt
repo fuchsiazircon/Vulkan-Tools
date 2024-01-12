@@ -107,7 +107,11 @@ if(APPLE)
     target_include_directories(vulkaninfo PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/macOS/vulkaninfo)
 endif()
 
-target_link_libraries(vulkaninfo Vulkan::Headers)
+target_link_libraries(vulkaninfo PRIVATE
+    Vulkan::Headers
+    ${CMAKE_DL_LIBS}
+    volk::volk_headers
+)
 
 if(WIN32)
     target_compile_definitions(vulkaninfo PRIVATE 
