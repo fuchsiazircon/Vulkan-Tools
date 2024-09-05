@@ -7,6 +7,11 @@
         "sys/testing/elf_test_runner.shard.cml",
     ],
     program: {
-        binary: "bin/vkcube-skip-present",
+        binary: "bin/vkcube",
+        args: [
+            "--skip_present",
+            "--wsi",
+            "fuchsia_display",
+        ],
     },
 }

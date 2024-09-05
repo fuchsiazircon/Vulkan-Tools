@@ -54,8 +54,8 @@ add_dependencies(vkcube MoltenVK_icd-staging-json)
 # Also include the MoltenVK helper files.
 target_include_directories(vkcube PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${MOLTENVK_DIR}/MoltenVK/include)
 
-# We do this so vulkaninfo is linked to an individual library and NOT a framework.
-target_link_libraries(vkcube Vulkan::Loader "-framework Cocoa -framework QuartzCore")
+# We do this so vkcube is linked to an individual library and NOT a framework.
+target_link_libraries(vkcube "-framework Cocoa -framework QuartzCore")
 
 # Disable warnings about sprintf
 target_compile_options(vkcube PRIVATE -Wno-deprecated-declarations)
