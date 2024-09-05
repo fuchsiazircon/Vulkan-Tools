@@ -5,8 +5,12 @@
     include: [ "//src/lib/vulkan/swapchain/VkLayer_image_pipe_swapchain.shard.cml" ],
     program: {
         runner: "elf",
-        binary: "bin/vkcube-on-scenic",
-        args: [ "--protected_output" ],
+        binary: "bin/vkcube",
+        args: [
+            "--protected_output",
+            "--wsi",
+            "fuchsia_scenic",
+        ],
     },
     capabilities: [
         {

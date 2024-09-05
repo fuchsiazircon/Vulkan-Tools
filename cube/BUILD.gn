@@ -28,8 +28,9 @@ group("cube") {
 }
 
 fuchsia_test_component("vkcube-on-fb-component") {
+  component_name = "vkcube-on-fb"
   deps = [
-    ":cube-fb",
+    ":vkcube",
     "//src/lib/vulkan/swapchain:image_pipe_swapchain_fb_layer",
     "//src/lib/vulkan/validation_layers",
   ]
@@ -47,7 +48,7 @@ fuchsia_test_package("vkcube-on-fb") {
 
 fuchsia_test_component("vkcube-on-fb-protected-component") {
   deps = [
-    ":cube-fb",
+    ":vkcube",
     "//src/lib/vulkan/swapchain:image_pipe_swapchain_fb_layer",
     "//src/lib/vulkan/validation_layers",
   ]
@@ -67,7 +68,7 @@ fuchsia_test_package("vkcube-on-fb-protected") {
 fuchsia_component("vkcube-on-scenic-component") {
   component_name = "vkcube-on-scenic"
   deps = [
-    ":cube-scenic",
+    ":vkcube",
     "//src/lib/vulkan/swapchain:image_pipe_swapchain_layer",
     "//src/lib/vulkan/validation_layers",
   ]
@@ -78,7 +79,7 @@ fuchsia_component("vkcube-on-scenic-component") {
 fuchsia_component("vkcube-on-scenic-protected-component") {
   component_name = "vkcube-on-scenic-protected"
   deps = [
-    ":cube-scenic",
+    ":vkcube",
     "//src/lib/vulkan/swapchain:image_pipe_swapchain_layer",
     "//src/lib/vulkan/validation_layers",
   ]
@@ -95,7 +96,7 @@ fuchsia_package("vkcube-on-scenic") {
 
 fuchsia_test_component("vkcube-skip-present-component") {
   deps = [
-    ":cube-skip-present",
+    ":vkcube",
     "//src/lib/vulkan/swapchain:image_pipe_swapchain_fb_skip_present_layer",
     "//src/lib/vulkan/validation_layers",
   ]
@@ -135,13 +136,8 @@ config("cube_config") {
   cflags = [ "-Wno-implicit-int-float-conversion" ]
 }
 
-executable("cube-scenic") {
-  output_name = "vkcube-on-scenic"
-  defines = [
-    "FUCHSIA_USE_SCENIC",
-    "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain\"",
-  ]
-
+executable("vkcube") {
+  defines = []
   if (defined(texture_ppm_h)) {
     path = rebase_path(texture_ppm_h, root_build_dir)
     defines += [ "TEXTURE_PPM_H=\"$path\"" ]
@@ -166,49 +162,9 @@ executable("cube-scenic") {
     "//sdk/lib/component/outgoing/cpp",
     "//sdk/lib/syslog/cpp",
     "//sdk/lib/ui/scenic/cpp",
+    "//third_party/Vulkan-Headers/src:vulkan_headers",
     "//third_party/Vulkan-Loader:libvulkan",
     "//zircon/system/ulib/syslog",
-  ]
-}
-
-executable("cube-fb") {
-  output_name = "vkcube-on-fb"
-  defines =
-      [ "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain_fb\"" ]
-
-  if (defined(texture_ppm_h)) {
-    path = rebase_path(texture_ppm_h, root_build_dir)
-    defines += [ "TEXTURE_PPM_H=\"$path\"" ]
-  }
-
-  sources = [ "cube.cpp" ]
-
-  configs += [ ":cube_config" ]
-
-  deps = [
-    ":glslang_frag",
-    ":glslang_vert",
-    "//third_party/Vulkan-Loader:libvulkan",
-  ]
-}
-
-executable("cube-skip-present") {
-  output_name = "vkcube-skip-present"
-  defines = [ "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain_fb_skip_present\"" ]
-
-  if (defined(texture_ppm_h)) {
-    path = rebase_path(texture_ppm_h, root_build_dir)
-    defines += [ "TEXTURE_PPM_H=\"$path\"" ]
-  }
-
-  sources = [ "cube.cpp" ]
-
-  configs += [ ":cube_config" ]
-
-  deps = [
-    ":glslang_frag",
-    ":glslang_vert",
-    "//third_party/Vulkan-Loader:libvulkan",
   ]
 }
 
