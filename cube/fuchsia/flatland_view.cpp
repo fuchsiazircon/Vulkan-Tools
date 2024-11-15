@@ -3,6 +3,10 @@
 
 #include "flatland_view.h"
 
+#include <fidl/fuchsia.ui.app/cpp/fidl.h>
+#include <fidl/fuchsia.ui.composition/cpp/fidl.h>
+#include <fidl/fuchsia.ui.views/cpp/fidl.h>
+#include <lib/async/default.h>
 #include <lib/syslog/cpp/macros.h>
 #include <lib/syslog/global.h>
 #include <lib/ui/scenic/cpp/view_creation_tokens.h>
@@ -16,19 +20,28 @@ const fuchsia::ui::composition::TransformId kRootTransform = {1};
 const fuchsia::ui::composition::ContentId kViewport = {1};
 
 // static
-std::unique_ptr<FlatlandView> FlatlandView::Create(sys::ComponentContext* context,
+std::unique_ptr<FlatlandView> FlatlandView::Create(fidl::UnownedClientEnd<fuchsia_io::Directory> service_directory,
                                                    fuchsia::ui::views::ViewCreationToken view_creation_token,
                                                    ResizeCallback resize_callback) {
     auto view = std::make_unique<FlatlandView>(std::move(resize_callback));
     if (!view) return nullptr;
-    if (!view->Init(context, std::move(view_creation_token))) return nullptr;
+    if (!view->Init(service_directory, std::move(view_creation_token))) return nullptr;
     return view;
 }
 
 FlatlandView::FlatlandView(ResizeCallback resize_callback) : resize_callback_(std::move(resize_callback)) {}
 
-bool FlatlandView::Init(sys::ComponentContext* context, fuchsia::ui::views::ViewCreationToken view_creation_token) {
-    context->svc()->Connect<>(flatland_.NewRequest());
+bool FlatlandView::Init(fidl::UnownedClientEnd<fuchsia_io::Directory> service_directory,
+                        fuchsia::ui::views::ViewCreationToken view_creation_token) {
+    zx::result<fidl::ClientEnd<fuchsia_ui_composition::Flatland>> connect_result =
+        component::ConnectAt<fuchsia_ui_composition::Flatland>(service_directory);
+    if (connect_result.is_error()) {
+        FX_LOGS(ERROR) << "Failed to connect to Flatland: " << connect_result.status_string();
+        return false;
+    }
+    fidl::ClientEnd<fuchsia_ui_composition::Flatland> flatland_client = std::move(connect_result).value();
+    flatland_.Bind(flatland_client.TakeChannel(), async_get_default_dispatcher());
+
     flatland_->SetDebugName(kTag);
     flatland_.events().OnError = fit::bind_member(this, &FlatlandView::OnFlatlandError);
     flatland_.events().OnNextFrameBegin = fit::bind_member(this, &FlatlandView::OnNextFrameBegin);
@@ -92,13 +105,8 @@ void FlatlandView::OnNextFrameBegin(fuchsia::ui::composition::OnNextFrameBeginVa
     }
 }
 
-FlatlandViewProviderService::FlatlandViewProviderService(sys::ComponentContext* context, CreateView2Callback create_view_callback)
-    : create_view_callback_(std::move(create_view_callback)) {
-    context->outgoing()->AddPublicService<fuchsia::ui::app::ViewProvider>(
-        [this](fidl::InterfaceRequest<fuchsia::ui::app::ViewProvider> request) {
-            this->HandleViewProviderRequest(std::move(request));
-        });
-}
+FlatlandViewProviderService::FlatlandViewProviderService(CreateView2Callback create_view_callback)
+    : create_view_callback_(std::move(create_view_callback)) {}
 
 void FlatlandViewProviderService::CreateViewWithViewRef(zx::eventpair view_token,
                                                         fuchsia::ui::views::ViewRefControl view_ref_control,
@@ -109,5 +117,5 @@ void FlatlandViewProviderService::CreateViewWithViewRef(zx::eventpair view_token
 void FlatlandViewProviderService::CreateView2(fuchsia::ui::app::CreateView2Args args) { create_view_callback_(std::move(args)); }
 
 void FlatlandViewProviderService::HandleViewProviderRequest(fidl::InterfaceRequest<fuchsia::ui::app::ViewProvider> request) {
-    bindings_.AddBinding(this, std::move(request));
+    bindings_.AddBinding(this, std::move(request), async_get_default_dispatcher());
 }
