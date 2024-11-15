@@ -217,30 +217,6 @@ executable("cube-skip-present") {
   ]
 }
 
-config("cube_wayland_config") {
-  cflags = [ "-Wno-missing-field-initializers" ]
-}
-
-executable("cube-wayland") {
-  sources = [
-    "cube.cpp",
-    "xdg-decoration.c",
-    "xdg-shell.c",
-  ]
-
-  configs += [
-    ":cube_config",
-    ":cube_wayland_config",
-  ]
-
-  deps = [
-    ":glslang_frag",
-    ":glslang_vert",
-    "//third_party/Vulkan-Loader:libvulkan",
-    "//third_party/wayland:client",
-  ]
-}
-
 compiled_action("glslang_frag") {
   tool = "//third_party/glslang:glslang_validator"
   outputs = [ "$target_gen_dir/cube.frag.inc" ]
