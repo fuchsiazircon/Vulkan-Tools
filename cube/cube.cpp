@@ -344,7 +344,7 @@ struct Demo {
     screen_window_t screen_window = nullptr;
     screen_event_t screen_event = nullptr;
 #elif defined(VK_USE_PLATFORM_FUCHSIA) && FUCHSIA_USE_SCENIC
-    zx::channel view_creation_token_handle;
+    fuchsia_ui_views::ViewCreationToken view_creation_token;
     async::Loop loop{&kAsyncLoopConfigAttachToCurrentThread};
     fidl::ClientEnd<fuchsia_io::Directory> incoming;
     std::unique_ptr<component::OutgoingDirectory> outgoing;
@@ -1569,7 +1569,7 @@ void Demo::create_surface() {
 #if FUCHSIA_USE_SCENIC
         // We are using ImagePipeSurface here, but it is being migrated to Flatland and the handle parameter is Flatland's
         // ViewCreationToken during this process.
-        createInfo.setImagePipeHandle(view_creation_token_handle.release());
+        createInfo.setImagePipeHandle(std::move(view_creation_token).value().release());
 #endif
         auto result = inst.createImagePipeSurfaceFUCHSIA(&createInfo, nullptr, &surface);
         VERIFY(result == vk::Result::eSuccess);
@@ -3368,7 +3368,7 @@ void Demo::create_flatland_view() {
 
     outgoing = std::make_unique<component::OutgoingDirectory>(loop.dispatcher());
 
-    FlatlandViewProviderService::CreateView2Callback create_view_callback = [this](fuchsia::ui::app::CreateView2Args args) {
+    FlatlandViewProviderService::CreateView2Callback create_view_callback = [this](fuchsia_ui_app::CreateView2Args args) {
         auto resize_callback = [this](uint32_t width, uint32_t height) {
             this->width = width;
             this->height = height;
@@ -3377,18 +3377,17 @@ void Demo::create_flatland_view() {
             }
         };
 
-        flatland_view = FlatlandView::Create(incoming.borrow(), std::move(*args.mutable_view_creation_token()), resize_callback);
+        flatland_view = FlatlandView::Create(incoming.borrow(), std::move(*args.view_creation_token()), resize_callback);
         if (!flatland_view) ERR_EXIT("Failed to created FlatlandView", "create_flatland_view failure");
 
-        view_creation_token_handle = flatland_view->TakeChildViewCreationToken();
+        view_creation_token = flatland_view->TakeChildViewCreationToken();
     };
 
     view_provider_service = std::make_unique<FlatlandViewProviderService>(std::move(create_view_callback));
 
     zx::result<> add_protocol_result = outgoing->AddUnmanagedProtocol<fuchsia_ui_app::ViewProvider>(
         [view_provider_service = view_provider_service.get()](fidl::ServerEnd<fuchsia_ui_app::ViewProvider> server_end) {
-            fidl::InterfaceRequest<fuchsia::ui::app::ViewProvider> request(std::move(server_end).TakeChannel());
-            view_provider_service->HandleViewProviderRequest(std::move(request));
+            view_provider_service->HandleViewProviderRequest(std::move(server_end));
         });
     if (add_protocol_result.is_error()) {
         printf("Failed to add protocol to outgoing directory: %s\n", add_protocol_result.status_string());
