@@ -24,9 +24,8 @@
 #include <X11/Xutil.h>
 #elif defined(VK_USE_PLATFORM_WAYLAND_KHR)
 #include <linux/input.h>
-
-#include "xdg-decoration-client-header.h"
 #include "xdg-shell-client-header.h"
+#include "xdg-decoration-client-header.h"
 #elif defined(VK_USE_PLATFORM_FUCHSIA) && defined(FUCHSIA_USE_SCENIC)
 #include <fidl/fuchsia.ui.app/cpp/fidl.h>
 #include <lib/async-loop/cpp/loop.h>
@@ -40,13 +39,14 @@
 
 #include <cassert>
 #include <cinttypes>
-#include <csignal>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <csignal>
+
+#include <sstream>
 #include <iostream>
 #include <memory>
-#include <sstream>
 
 #define VULKAN_HPP_NO_EXCEPTIONS
 #define VULKAN_HPP_TYPESAFE_CONVERSION
@@ -456,7 +456,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 #endif
 
 #if defined(VK_USE_PLATFORM_WAYLAND_KHR)
-
 static void pointer_handle_enter(void *data, struct wl_pointer *pointer, uint32_t serial, struct wl_surface *surface, wl_fixed_t sx,
                                  wl_fixed_t sy) {}
 
@@ -474,11 +473,8 @@ static void pointer_handle_button(void *data, struct wl_pointer *wl_pointer, uin
 
 static void pointer_handle_axis(void *data, struct wl_pointer *wl_pointer, uint32_t time, uint32_t axis, wl_fixed_t value) {}
 
-static void pointer_handle_frame(void *data, struct wl_pointer *wl_pointer) {}
-
 static const struct wl_pointer_listener pointer_listener = {
-    pointer_handle_enter,  pointer_handle_leave, pointer_handle_motion,
-    pointer_handle_button, pointer_handle_axis,  pointer_handle_frame,
+    pointer_handle_enter, pointer_handle_leave, pointer_handle_motion, pointer_handle_button, pointer_handle_axis,
 };
 
 static void keyboard_handle_keymap(void *data, struct wl_keyboard *keyboard, uint32_t format, int fd, uint32_t size) {}
@@ -1124,7 +1120,7 @@ VKAPI_ATTR VkBool32 VKAPI_CALL Demo::debug_messenger_callback(VkDebugUtilsMessag
             VkObjectType t = pCallbackData->pObjects[object].objectType;
             if (t == VK_OBJECT_TYPE_INSTANCE || t == VK_OBJECT_TYPE_PHYSICAL_DEVICE || t == VK_OBJECT_TYPE_DEVICE ||
                 t == VK_OBJECT_TYPE_COMMAND_BUFFER || t == VK_OBJECT_TYPE_QUEUE) {
-                message << reinterpret_cast<void *>(static_cast<uintptr_t>(pCallbackData->pObjects[object].objectHandle));
+                message << reinterpret_cast<void*>(static_cast<uintptr_t>(pCallbackData->pObjects[object].objectHandle));
             } else {
                 message << pCallbackData->pObjects[object].objectHandle;
             }
@@ -2911,18 +2907,13 @@ void Demo::create_xcb_window() {
 void Demo::run() {
     while (!quit) {
         if (pause) {
-            if (wl_display_dispatch(display) < 0) {
-                quit = true;
-            }
+            wl_display_dispatch(display);
         } else {
-            if (wl_display_dispatch_pending(display) < 0) {
+            wl_display_dispatch_pending(display);
+            draw();
+            curFrame++;
+            if (frameCount != UINT32_MAX && curFrame == frameCount) {
                 quit = true;
-            } else {
-                draw();
-                curFrame++;
-                if (frameCount != UINT32_MAX && curFrame == frameCount) {
-                    quit = true;
-                }
             }
         }
     }
@@ -3189,6 +3180,7 @@ void Demo::run_display() {
         }
     }
 }
+
 #elif defined(VK_USE_PLATFORM_SCREEN_QNX)
 #include <sys/keycodes.h>
 
