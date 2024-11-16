@@ -28,9 +28,13 @@
 #include "xdg-decoration-client-header.h"
 #include "xdg-shell-client-header.h"
 #elif defined(VK_USE_PLATFORM_FUCHSIA) && FUCHSIA_USE_SCENIC
+#include <fidl/fuchsia.ui.app/cpp/fidl.h>
 #include <lib/async-loop/cpp/loop.h>
 #include <lib/async-loop/default.h>
+#include <lib/component/incoming/cpp/protocol.h>
+#include <lib/component/outgoing/cpp/outgoing_directory.h>
 #include <lib/zx/channel.h>
+
 #include "fuchsia/flatland_view.h"  // nogncheck
 #endif
 
@@ -40,17 +44,12 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include <csignal>
-
-#include <sstream>
 #include <iostream>
 #include <memory>
 #include <sstream>
 
 #define VULKAN_HPP_NO_EXCEPTIONS
 #define VULKAN_HPP_TYPESAFE_CONVERSION
-#include <vulkan/vulkan.hpp>
-
 #include <vulkan/vulkan.hpp>
 
 #include "linmath.h"
@@ -347,7 +346,8 @@ struct Demo {
 #elif defined(VK_USE_PLATFORM_FUCHSIA) && FUCHSIA_USE_SCENIC
     zx::channel view_creation_token_handle;
     async::Loop loop{&kAsyncLoopConfigAttachToCurrentThread};
-    std::unique_ptr<sys::ComponentContext> context;
+    fidl::ClientEnd<fuchsia_io::Directory> incoming;
+    std::unique_ptr<component::OutgoingDirectory> outgoing;
     std::unique_ptr<FlatlandViewProviderService> view_provider_service;
     std::unique_ptr<FlatlandView> flatland_view;
 #endif
@@ -3359,7 +3359,14 @@ void Demo::create_window()
 void Demo::create_flatland_view() {
     if (flatland_view) return;
 
-    context = sys::ComponentContext::CreateAndServeOutgoingDirectory();
+    zx::result<fidl::ClientEnd<fuchsia_io::Directory> > incoming_result = component::OpenServiceRoot();
+    if (incoming_result.is_error()) {
+        printf("Failed to open incoming directory: %s\n", incoming_result.status_string());
+        ERR_EXIT("Failed to open incoming directory", "create_flatland_view failure");
+    }
+    incoming = std::move(incoming_result).value();
+
+    outgoing = std::make_unique<component::OutgoingDirectory>(loop.dispatcher());
 
     FlatlandViewProviderService::CreateView2Callback create_view_callback = [this](fuchsia::ui::app::CreateView2Args args) {
         auto resize_callback = [this](uint32_t width, uint32_t height) {
@@ -3370,13 +3377,29 @@ void Demo::create_flatland_view() {
             }
         };
 
-        flatland_view = FlatlandView::Create(context.get(), std::move(*args.mutable_view_creation_token()), resize_callback);
+        flatland_view = FlatlandView::Create(incoming.borrow(), std::move(*args.mutable_view_creation_token()), resize_callback);
         if (!flatland_view) ERR_EXIT("Failed to created FlatlandView", "create_flatland_view failure");
 
         view_creation_token_handle = flatland_view->TakeChildViewCreationToken();
     };
 
-    view_provider_service = std::make_unique<FlatlandViewProviderService>(context.get(), std::move(create_view_callback));
+    view_provider_service = std::make_unique<FlatlandViewProviderService>(std::move(create_view_callback));
+
+    zx::result<> add_protocol_result = outgoing->AddUnmanagedProtocol<fuchsia_ui_app::ViewProvider>(
+        [view_provider_service = view_provider_service.get()](fidl::ServerEnd<fuchsia_ui_app::ViewProvider> server_end) {
+            fidl::InterfaceRequest<fuchsia::ui::app::ViewProvider> request(std::move(server_end).TakeChannel());
+            view_provider_service->HandleViewProviderRequest(std::move(request));
+        });
+    if (add_protocol_result.is_error()) {
+        printf("Failed to add protocol to outgoing directory: %s\n", add_protocol_result.status_string());
+        ERR_EXIT("Failed to add protocol to outgoing directory", "create_flatland_view failure");
+    }
+
+    zx::result<> serve_result = outgoing->ServeFromStartupInfo();
+    if (serve_result.is_error()) {
+        printf("Failed to serve outgoing directory: %s\n", serve_result.status_string());
+        ERR_EXIT("Failed to serve outgoing directory", "create_flatland_view failure");
+    }
 
     zx_status_t loop_status = ZX_OK;
 
@@ -3422,8 +3445,6 @@ void Demo::run() {
         if (frameCount != UINT32_MAX && curFrame == frameCount) quit = true;
     }
 }
-
-
 
 #endif
 
