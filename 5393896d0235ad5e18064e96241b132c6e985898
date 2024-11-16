@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fbb734_f1b9d274",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2024-11-16T01:04:01Z",
+      "side": 1,
+      "message": "The function are declared here using the `VK_USE_PLATFORM_FUCHSIA` macro.",
+      "revId": "5393896d0235ad5e18064e96241b132c6e985898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
