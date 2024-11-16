@@ -3354,7 +3354,7 @@ void Demo::create_window()
         }
     }
 }
-#elif defined(__Fuchsia__)
+#elif defined(VK_USE_PLATFORM_FUCHSIA)
 
 #if defined(FUCHSIA_USE_SCENIC)
 void Demo::create_flatland_view() {
