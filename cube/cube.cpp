@@ -27,7 +27,7 @@
 
 #include "xdg-decoration-client-header.h"
 #include "xdg-shell-client-header.h"
-#elif defined(VK_USE_PLATFORM_FUCHSIA) && FUCHSIA_USE_SCENIC
+#elif defined(VK_USE_PLATFORM_FUCHSIA) && defined(FUCHSIA_USE_SCENIC)
 #include <fidl/fuchsia.ui.app/cpp/fidl.h>
 #include <lib/async-loop/cpp/loop.h>
 #include <lib/async-loop/default.h>
@@ -300,8 +300,9 @@ struct Demo {
     void run();
     void create_window();
 #elif defined(VK_USE_PLATFORM_FUCHSIA)
+#if defined(FUCHSIA_USE_SCENIC)
     void create_flatland_view();
-    vk::Result create_imagepipe_surface();
+#endif  // FUCHSIA_USE_SCENIC
     void run();
 #endif
 
@@ -343,7 +344,7 @@ struct Demo {
     screen_context_t screen_context = nullptr;
     screen_window_t screen_window = nullptr;
     screen_event_t screen_event = nullptr;
-#elif defined(VK_USE_PLATFORM_FUCHSIA) && FUCHSIA_USE_SCENIC
+#elif defined(VK_USE_PLATFORM_FUCHSIA) && defined(FUCHSIA_USE_SCENIC)
     fuchsia_ui_views::ViewCreationToken view_creation_token;
     async::Loop loop{&kAsyncLoopConfigAttachToCurrentThread};
     fidl::ClientEnd<fuchsia_io::Directory> incoming;
@@ -1123,7 +1124,7 @@ VKAPI_ATTR VkBool32 VKAPI_CALL Demo::debug_messenger_callback(VkDebugUtilsMessag
             VkObjectType t = pCallbackData->pObjects[object].objectType;
             if (t == VK_OBJECT_TYPE_INSTANCE || t == VK_OBJECT_TYPE_PHYSICAL_DEVICE || t == VK_OBJECT_TYPE_DEVICE ||
                 t == VK_OBJECT_TYPE_COMMAND_BUFFER || t == VK_OBJECT_TYPE_QUEUE) {
-                message << reinterpret_cast<void*>(static_cast<uintptr_t>(pCallbackData->pObjects[object].objectHandle));
+                message << reinterpret_cast<void *>(static_cast<uintptr_t>(pCallbackData->pObjects[object].objectHandle));
             } else {
                 message << pCallbackData->pObjects[object].objectHandle;
             }
@@ -1566,11 +1567,11 @@ void Demo::create_surface() {
 #elif defined(VK_USE_PLATFORM_FUCHSIA)
     {
         auto createInfo = vk::ImagePipeSurfaceCreateInfoFUCHSIA();
-#if FUCHSIA_USE_SCENIC
+#if defined(FUCHSIA_USE_SCENIC)
         // We are using ImagePipeSurface here, but it is being migrated to Flatland and the handle parameter is Flatland's
         // ViewCreationToken during this process.
         createInfo.setImagePipeHandle(std::move(view_creation_token).value().release());
-#endif
+#endif  // FUCHSIA_USE_SCENIC
         auto result = inst.createImagePipeSurfaceFUCHSIA(&createInfo, nullptr, &surface);
         VERIFY(result == vk::Result::eSuccess);
     }
@@ -3355,7 +3356,7 @@ void Demo::create_window()
 }
 #elif defined(__Fuchsia__)
 
-#if FUCHSIA_USE_SCENIC
+#if defined(FUCHSIA_USE_SCENIC)
 void Demo::create_flatland_view() {
     if (flatland_view) return;
 
@@ -3407,7 +3408,7 @@ void Demo::create_flatland_view() {
         loop_status = loop.RunUntilIdle();
     }
 }
-#endif
+#endif  // FUCHSIA_USE_SCENIC
 
 void Demo::run() {
     uint32_t num_frames = 60;
@@ -3418,9 +3419,9 @@ void Demo::run() {
     auto t0 = std::chrono::high_resolution_clock::now();
 
     while (!quit) {
-#if FUCHSIA_USE_SCENIC
+#if defined(FUCHSIA_USE_SCENIC)
         if (loop.RunUntilIdle() != ZX_OK) break;
-#endif
+#endif  // FUCHSIA_USE_SCENIC
         auto t1 = std::chrono::high_resolution_clock::now();
         std::chrono::duration<double, std::milli> elapsed = t1 - t0;
         total_ms += elapsed.count();
@@ -3604,7 +3605,7 @@ int main(int argc, char **argv) {
     demo.create_xlib_window();
 #elif defined(VK_USE_PLATFORM_WAYLAND_KHR)
     demo.create_window();
-#elif defined(VK_USE_PLATFORM_FUCHSIA) && FUCHSIA_USE_SCENIC
+#elif defined(VK_USE_PLATFORM_FUCHSIA) && defined(FUCHSIA_USE_SCENIC)
     demo.create_flatland_view();
 #elif defined(VK_USE_PLATFORM_DIRECTFB_EXT)
     demo.create_directfb_window();
