@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386ff3b3_c64c62b5",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3364,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2024-11-16T01:35:02Z",
+      "side": 1,
+      "message": "Is stdout preferred over stderr?",
+      "range": {
+        "startLine": 3364,
+        "startChar": 8,
+        "endLine": 3364,
+        "endChar": 22
+      },
+      "revId": "d3d2945afa0160d1538996c27991168f520a0689",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
