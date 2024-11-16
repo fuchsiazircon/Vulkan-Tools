@@ -4,12 +4,13 @@
 #ifndef THIRD_PARTY_VULKAN_TOOLS_CUBE_FUCHSIA_FLATLAND_VIEW_H_
 #define THIRD_PARTY_VULKAN_TOOLS_CUBE_FUCHSIA_FLATLAND_VIEW_H_
 
+#include <fuchsia/io/cpp/fidl.h>
 #include <fuchsia/ui/app/cpp/fidl.h>
 #include <fuchsia/ui/composition/cpp/fidl.h>
 #include <fuchsia/ui/views/cpp/fidl.h>
+#include <lib/component/incoming/cpp/protocol.h>
 #include <lib/fidl/cpp/binding_set.h>
 #include <lib/fit/function.h>
-#include <lib/sys/cpp/component_context.h>
 #include <lib/syslog/cpp/macros.h>
 
 #include <memory>
@@ -21,7 +22,7 @@ class FlatlandView {
   public:
     using ResizeCallback = fit::function<void(uint32_t width, uint32_t height)>;
 
-    static std::unique_ptr<FlatlandView> Create(sys::ComponentContext* context,
+    static std::unique_ptr<FlatlandView> Create(fidl::UnownedClientEnd<fuchsia_io::Directory> service_directory,
                                                 fuchsia::ui::views::ViewCreationToken view_creation_token,
                                                 ResizeCallback resize_callback);
 
@@ -32,7 +33,8 @@ class FlatlandView {
         return std::move(child_view_creation_token_);
     }
 
-    bool Init(sys::ComponentContext* context, fuchsia::ui::views::ViewCreationToken view_creation_token);
+    bool Init(fidl::UnownedClientEnd<fuchsia_io::Directory> service_directory,
+              fuchsia::ui::views::ViewCreationToken view_creation_token);
 
   private:
     void OnGetLayout(fuchsia::ui::composition::LayoutInfo info);
@@ -57,16 +59,16 @@ class FlatlandViewProviderService : public fuchsia::ui::app::ViewProvider {
   public:
     using CreateView2Callback = fit::function<void(fuchsia::ui::app::CreateView2Args args)>;
 
-    FlatlandViewProviderService(sys::ComponentContext* context, CreateView2Callback create_view_callback);
+    explicit FlatlandViewProviderService(CreateView2Callback create_view_callback);
 
     // fuchsia::ui::app::ViewProvider methods.
     void CreateViewWithViewRef(zx::eventpair view_token, fuchsia::ui::views::ViewRefControl view_ref_control,
                                fuchsia::ui::views::ViewRef view_ref) override;
     void CreateView2(fuchsia::ui::app::CreateView2Args args) override;
 
-  private:
     void HandleViewProviderRequest(fidl::InterfaceRequest<fuchsia::ui::app::ViewProvider> request);
 
+  private:
     CreateView2Callback create_view_callback_;
     fidl::BindingSet<ViewProvider> bindings_;
 };
