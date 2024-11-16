@@ -138,7 +138,7 @@ config("cube_config") {
 executable("cube-scenic") {
   output_name = "vkcube-on-scenic"
   defines = [
-    "FUCHSIA_USE_SCENIC=1",
+    "FUCHSIA_USE_SCENIC",
     "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain\"",
   ]
 
@@ -174,10 +174,8 @@ executable("cube-scenic") {
 
 executable("cube-fb") {
   output_name = "vkcube-on-fb"
-  defines = [
-    "FUCHSIA_USE_SCENIC=0",
-    "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain_fb\"",
-  ]
+  defines =
+      [ "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain_fb\"" ]
 
   if (defined(texture_ppm_h)) {
     path = rebase_path(texture_ppm_h, root_build_dir)
@@ -197,10 +195,7 @@ executable("cube-fb") {
 
 executable("cube-skip-present") {
   output_name = "vkcube-skip-present"
-  defines = [
-    "FUCHSIA_USE_SCENIC=0",
-    "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain_fb_skip_present\"",
-  ]
+  defines = [ "FUCHSIA_IMAGEPIPE_LAYER=\"VK_LAYER_FUCHSIA_imagepipe_swapchain_fb_skip_present\"" ]
 
   if (defined(texture_ppm_h)) {
     path = rebase_path(texture_ppm_h, root_build_dir)
