@@ -122,7 +122,7 @@ void DbgMsg(const char *fmt, ...) {
 #else  // VARARGS_WORKS_ON_ANDROID
 #define DbgMsg(fmt, ...)                                                                  \
     do {                                                                                  \
-        ((void)__android_log_print(ANDROID_LOG_INFO, "Vulkan Cube", fmt, ##__VA_ARGS__)); \
+        ((void)__android_log_print(ANDROID_LOG_ERROR, "Vulkan Cube", fmt, ##__VA_ARGS__)); \
     } while (0)
 #endif  // VARARGS_WORKS_ON_ANDROID
 #else
@@ -140,6 +140,54 @@ void DbgMsg(char *fmt, ...) {
     fflush(stdout);
 }
 #endif
+
+struct FpsPrinter {
+    uint32_t num_frames_;
+    uint32_t elapsed_frames_;
+    double total_ms_;
+    uint64_t t0_;
+};
+
+uint64_t get_current_time_ns() {
+  struct timespec ts;
+
+  // Get the current time
+  if (clock_gettime(CLOCK_REALTIME, &ts) != 0) {
+    // Handle error (e.g., return 0 or another appropriate value)
+    return 0; 
+  }
+
+  // Calculate nanoseconds
+  uint64_t nanos = (uint64_t)ts.tv_sec * 1000000000 + ts.tv_nsec;
+  return nanos;
+}
+
+void FpsPrinter_Init(struct FpsPrinter* fps) {
+    fps->num_frames_ = 60;
+    fps->elapsed_frames_ = 0;
+    fps->total_ms_ = 0;
+    fps->t0_ = get_current_time_ns();
+}
+
+void FpsPrinter_Frame(struct FpsPrinter* f) {
+    uint64_t t1 = get_current_time_ns();
+    uint64_t elapsed_ns = t1 - f->t0_;
+
+    f->total_ms_ += elapsed_ns / 1000000;
+    f->t0_ = t1;
+
+    static const float kMsPerSec = 1000;
+    if (f->elapsed_frames_ && (f->elapsed_frames_ % f->num_frames_) == 0) {
+        float fps = (float)(f->num_frames_ / (f->total_ms_ / kMsPerSec));
+        DbgMsg("Framerate average for last %u frames: %f frames per second\n", f->num_frames_, fps);
+        f->total_ms_ = 0;
+        // attempt to log once per second
+        f->num_frames_ = (uint32_t)(fps);
+        f->elapsed_frames_ = 0;
+    }
+
+    f->elapsed_frames_++;
+}
 
 /*
  * structure to track all objects related to a texture.
@@ -5010,6 +5058,9 @@ static void processCommand(struct android_app *app, int32_t cmd) {
 }
 
 void android_main(struct android_app *app) {
+    struct FpsPrinter f;
+    FpsPrinter_Init(&f);
+
     demo.prepared = false;
 
     app->onAppCmd = processCommand;
@@ -5030,6 +5081,7 @@ void android_main(struct android_app *app) {
         }
         if (initialized && active) {
             demo_run(&demo);
+            FpsPrinter_Frame(&f);
         }
     }
 }
