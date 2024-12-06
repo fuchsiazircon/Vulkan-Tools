@@ -26,7 +26,10 @@
 #include <linux/input.h>
 #include "xdg-shell-client-header.h"
 #include "xdg-decoration-client-header.h"
-#elif defined(VK_USE_PLATFORM_FUCHSIA) && defined(FUCHSIA_USE_SCENIC)
+#elif defined(VK_USE_PLATFORM_FUCHSIA)
+#include <lib/syslog/cpp/macros.h>
+
+#if defined(FUCHSIA_USE_SCENIC)
 #include <fidl/fuchsia.ui.app/cpp/fidl.h>
 #include <lib/async-loop/cpp/loop.h>
 #include <lib/async-loop/default.h>
@@ -35,6 +38,7 @@
 #include <lib/zx/channel.h>
 
 #include "fuchsia/flatland_view.h"  // nogncheck
+#endif
 #endif
 
 #include <cassert>
@@ -3421,8 +3425,7 @@ void Demo::run() {
 
         if (elapsed_frames && (elapsed_frames % num_frames) == 0) {
             float fps = static_cast<float>(num_frames / (total_ms / kMsPerSec));
-            printf("Framerate average for last %u frames: %f frames per second\n", num_frames, fps);
-            fflush(stdout);
+            FX_LOGS(INFO) << "Framerate average for last " << num_frames << " frames: " << fps << " frames per second";
             total_ms = 0;
             // attempt to log once per second
             num_frames = static_cast<uint32_t>(fps);
