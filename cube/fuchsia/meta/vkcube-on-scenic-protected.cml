@@ -2,14 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 {
-    include: [
-        "syslog/client.shard.cml",
-        "vulkan/client.shard.cml",
-    ],
+    include: [ "//src/lib/vulkan/swapchain/VkLayer_image_pipe_swapchain.shard.cml" ],
     program: {
         runner: "elf",
-        args: [ "--protected_output" ],
         binary: "bin/vkcube-on-scenic",
+        args: [ "--protected_output" ],
     },
     capabilities: [
         {

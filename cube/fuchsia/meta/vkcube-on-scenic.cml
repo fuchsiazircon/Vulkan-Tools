@@ -2,10 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 {
-    include: [
-        "syslog/client.shard.cml",
-        "vulkan/client.shard.cml",
-    ],
+    include: [ "//src/lib/vulkan/swapchain/VkLayer_image_pipe_swapchain.shard.cml" ],
     program: {
         runner: "elf",
         binary: "bin/vkcube-on-scenic",
@@ -13,14 +10,6 @@
     capabilities: [
         {
             protocol: [ "fuchsia.ui.app.ViewProvider" ],
-        },
-    ],
-    use: [
-        {
-            protocol: [
-                "fuchsia.ui.composition.Allocator",
-                "fuchsia.ui.composition.Flatland",
-            ],
         },
     ],
     expose: [
