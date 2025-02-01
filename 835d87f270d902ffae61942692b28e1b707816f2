@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19189bfb_7d0ac2b1",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-01T11:04:16Z",
+      "side": 1,
+      "message": "`#endif  // defined(FUCHSIA_USE_SCENIC)`",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 6
+      },
+      "revId": "835d87f270d902ffae61942692b28e1b707816f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
