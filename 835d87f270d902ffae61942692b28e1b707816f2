@@ -22,6 +22,29 @@
       },
       "revId": "835d87f270d902ffae61942692b28e1b707816f2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906446ba_2dc02ec5",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-07T23:52:13Z",
+      "side": 1,
+      "message": "Per https://fuchsia.dev/fuchsia-src/development/diagnostics/logs/recording , `stdout` and `stderr` are routed to LogSink as long as we include `syslog/client.shard.cml` in our component manifest (which we have done already).\n\nSo `printf()` to stdout should be equivalent to `FX_LOGS(INFO)` except that we don\u0027t have line numbers and filename printed. \n\nIf `printf()` works, I would prefer using `printf()` as `Demo::run()` is provided by the upstream Vulkan-Tools code, and replacing it with `FX_LOGS(INFO)` may cause the code to diverge and introduce merge conflicts, which we are trying to avoid.\n\nIs there any specific use case where `printf()` doesn\u0027t work while `FX_LOGS()` works?",
+      "range": {
+        "startLine": 3428,
+        "startChar": 12,
+        "endLine": 3428,
+        "endChar": 119
+      },
+      "revId": "835d87f270d902ffae61942692b28e1b707816f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
