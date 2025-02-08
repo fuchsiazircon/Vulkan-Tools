@@ -45,6 +45,30 @@
       },
       "revId": "835d87f270d902ffae61942692b28e1b707816f2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1e2bf5_195ae22f",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-08T00:10:03Z",
+      "side": 1,
+      "message": "Correction: The Fuchsia-specific `Demo::run()` was provided by us so merge conflicts won\u0027t be a problem.\n\nUsing `FX_LOGS()` provides more user-friendly logs, though it adds a direct dependency to the `syslog` SDK library, which may add some churning if we have to make changes to that library. Either printf() or FX_LOGS() will be good to me.",
+      "parentUuid": "906446ba_2dc02ec5",
+      "range": {
+        "startLine": 3428,
+        "startChar": 12,
+        "endLine": 3428,
+        "endChar": 119
+      },
+      "revId": "835d87f270d902ffae61942692b28e1b707816f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
