@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64d4cdd_fa96e833",
+        "filename": "cube/fuchsia/flatland_view.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 19887
+      },
+      "writtenOn": "2025-02-08T03:52:44Z",
+      "side": 1,
+      "message": "I think you can make this ctor private.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "a82c1d8d2274c1453383e8c2955c960ee81b5c41",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
