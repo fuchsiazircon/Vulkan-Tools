@@ -29,7 +29,6 @@
 #elif defined(VK_USE_PLATFORM_FUCHSIA) && defined(FUCHSIA_USE_SCENIC)
 #include <fidl/fuchsia.ui.app/cpp/fidl.h>
 #include <lib/async-loop/cpp/loop.h>
-#include <lib/async-loop/default.h>
 #include <lib/component/incoming/cpp/protocol.h>
 #include <lib/component/outgoing/cpp/outgoing_directory.h>
 #include <lib/zx/channel.h>
@@ -346,7 +345,7 @@ struct Demo {
     screen_event_t screen_event = nullptr;
 #elif defined(VK_USE_PLATFORM_FUCHSIA) && defined(FUCHSIA_USE_SCENIC)
     fuchsia_ui_views::ViewCreationToken view_creation_token;
-    async::Loop loop{&kAsyncLoopConfigAttachToCurrentThread};
+    async::Loop loop{&kAsyncLoopConfigNeverAttachToThread};
     fidl::ClientEnd<fuchsia_io::Directory> incoming;
     std::unique_ptr<component::OutgoingDirectory> outgoing;
     std::unique_ptr<FlatlandViewProviderService> view_provider_service;
@@ -3370,13 +3369,14 @@ void Demo::create_flatland_view() {
             }
         };
 
-        flatland_view = FlatlandView::Create(incoming.borrow(), std::move(*args.view_creation_token()), resize_callback);
+        flatland_view =
+            FlatlandView::Create(incoming.borrow(), std::move(*args.view_creation_token()), resize_callback, loop.dispatcher());
         if (!flatland_view) ERR_EXIT("Failed to created FlatlandView", "create_flatland_view failure");
 
         view_creation_token = flatland_view->TakeChildViewCreationToken();
     };
 
-    view_provider_service = std::make_unique<FlatlandViewProviderService>(std::move(create_view_callback));
+    view_provider_service = std::make_unique<FlatlandViewProviderService>(std::move(create_view_callback), loop.dispatcher());
 
     zx::result<> add_protocol_result = outgoing->AddUnmanagedProtocol<fuchsia_ui_app::ViewProvider>(
         [view_provider_service = view_provider_service.get()](fidl::ServerEnd<fuchsia_ui_app::ViewProvider> server_end) {
