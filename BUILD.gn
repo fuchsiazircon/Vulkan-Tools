@@ -90,31 +90,7 @@ if (!is_android) {
     data = outputs
   }
 
-  config("vulkaninfo_warnings") {
-    cflags = [
-      "-Wno-conversion",
-      "-Wno-implicit-fallthrough",
-      "-Wno-missing-field-initializers",
-      "-Wno-extra-semi",
-      "-Wno-ambiguous-reversed-operator",
-    ]
-  }
-
-  executable("vulkaninfo") {
-    sources = [ "vulkaninfo/vulkaninfo.cpp" ]
-
-    include_dirs = [
-      "vulkaninfo/generated",
-      "vulkaninfo",
-    ]
-
-    deps = [
-      "$vulkan_headers_dir:vulkan_headers",
-      "//third_party/Vulkan-Loader:libvulkan",
-    ]
-
-    configs += [ ":vulkaninfo_warnings" ]
-    configs -= [ "//build/config:no_exceptions" ]
-    defines = [ "VK_ENABLE_BETA_EXTENSIONS" ]
+  group("vulkaninfo") {
+    public_deps = [ "vulkaninfo" ]
   }
 }
