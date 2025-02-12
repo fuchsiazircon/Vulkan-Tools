@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e23a92_081c1ad1",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T05:02:49Z",
+      "side": 1,
+      "message": "Fuchsia-related code",
+      "range": {
+        "startLine": 1189,
+        "startChar": 6,
+        "endLine": 1195,
+        "endChar": 6
+      },
+      "revId": "6da395b6ab314ce9880052d6d222f570a117bbb5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce50878_711095fa",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T05:02:49Z",
+      "side": 1,
+      "message": "Fuchsia-related code",
+      "range": {
+        "startLine": 1407,
+        "startChar": 6,
+        "endLine": 1412,
+        "endChar": 6
+      },
+      "revId": "6da395b6ab314ce9880052d6d222f570a117bbb5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff543d6_00f17576",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T05:02:49Z",
+      "side": 1,
+      "message": "Fuchsia-specific logic.",
+      "range": {
+        "startLine": 1730,
+        "startChar": 6,
+        "endLine": 1740,
+        "endChar": 6
+      },
+      "revId": "6da395b6ab314ce9880052d6d222f570a117bbb5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe160f40_a5aa0e47",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T05:02:49Z",
+      "side": 1,
+      "message": "Fuchsia-specific logic.",
+      "range": {
+        "startLine": 1986,
+        "startChar": 6,
+        "endLine": 2001,
+        "endChar": 6
+      },
+      "revId": "6da395b6ab314ce9880052d6d222f570a117bbb5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5716844c_66399641",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3803,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T05:02:49Z",
+      "side": 1,
+      "message": "Fuchsia-specific logic.",
+      "range": {
+        "startLine": 3784,
+        "startChar": 6,
+        "endLine": 3803,
+        "endChar": 0
+      },
+      "revId": "6da395b6ab314ce9880052d6d222f570a117bbb5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9403ec2a_a547a0ce",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T05:02:49Z",
+      "side": 1,
+      "message": "Fuchsia-specific logic.",
+      "range": {
+        "startLine": 4085,
+        "startChar": 6,
+        "endLine": 4093,
+        "endChar": 6
+      },
+      "revId": "6da395b6ab314ce9880052d6d222f570a117bbb5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68159de0_1218f2f4",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4143,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T05:02:49Z",
+      "side": 1,
+      "message": "Fuchsia-specific logic.",
+      "range": {
+        "startLine": 4137,
+        "startChar": 6,
+        "endLine": 4143,
+        "endChar": 6
+      },
+      "revId": "6da395b6ab314ce9880052d6d222f570a117bbb5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
