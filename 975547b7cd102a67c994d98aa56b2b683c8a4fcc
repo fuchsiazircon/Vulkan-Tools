@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a97c33_d03969bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T05:04:19Z",
+      "side": 1,
+      "message": "@cstout@google.com PTAL? I added some comments to Fuchsia-specific code I added in this change -- hopefully this makes it easier to review.",
+      "revId": "975547b7cd102a67c994d98aa56b2b683c8a4fcc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
