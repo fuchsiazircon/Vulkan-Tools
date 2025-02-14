@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5a448d_37266747",
+        "filename": "vulkaninfo/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-14T01:20:48Z",
+      "side": 1,
+      "message": "move to top of file?",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "b57654a1d867c87e216655eeb988266ff1d17082",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
