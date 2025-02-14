@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b4c6509_c44dd5c3",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3629,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-14T01:17:02Z",
+      "side": 1,
+      "message": "intentional?",
+      "revId": "32da554944c6f3abb4f5bcde7df7399994cf76af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5619a4_cd1dd060",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-14T01:17:02Z",
+      "side": 1,
+      "message": "intentional?",
+      "revId": "32da554944c6f3abb4f5bcde7df7399994cf76af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
