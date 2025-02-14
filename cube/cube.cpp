@@ -30,6 +30,7 @@
 #include <sstream>
 #include <iostream>
 #include <memory>
+#include <map>
 
 #if defined(VK_USE_PLATFORM_XLIB_KHR)
 #include "xlib_loader.h"
@@ -41,6 +42,7 @@
 #include <linux/input.h>
 #include "wayland_loader.h"
 #endif
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
 #if defined(VK_USE_PLATFORM_FUCHSIA)
 #include <fidl/fuchsia.ui.app/cpp/fidl.h>
 #include <lib/async-loop/cpp/loop.h>
@@ -50,10 +52,16 @@
 
 #include "fuchsia/flatland_view.h"
 #endif
+=======
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 
 #define VULKAN_HPP_DISPATCH_LOADER_DYNAMIC 1
 #define VULKAN_HPP_NO_EXCEPTIONS
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
 #define VULKAN_HPP_TYPESAFE_CONVERSION
+=======
+#define VULKAN_HPP_TYPESAFE_CONVERSION 1
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 
 // Volk requires VK_NO_PROTOTYPES before including vulkan.hpp
 #define VK_NO_PROTOTYPES
@@ -221,6 +229,7 @@ enum class WsiPlatform {
     wayland,
     directfb,
     display,
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
     fuchsia_display,
     fuchsia_scenic,
     invalid,  // Sentinel just to indicate invalid user input
@@ -312,6 +321,87 @@ const char *wsi_to_string(WsiPlatform wsi_platform) {
             return "unknown";
     }
 }
+=======
+    invalid,  // Sentinel just to indicate invalid user input
+};
+
+WsiPlatform wsi_from_string(std::string const &str) {
+    if (str == "auto") return WsiPlatform::auto_;
+#if defined(VK_USE_PLATFORM_WIN32_KHR)
+    if (str == "win32") return WsiPlatform::win32;
+#endif
+#if defined(VK_USE_PLATFORM_METAL_EXT)
+    if (str == "metal") return WsiPlatform::metal;
+#endif
+#if defined(VK_USE_PLATFORM_ANDROID_KHR)
+    if (str == "android") return WsiPlatform::android;
+#endif
+#if defined(VK_USE_PLATFORM_SCREEN_QNX)
+    if (str == "qnx") return WsiPlatform::qnx;
+#endif
+#if defined(VK_USE_PLATFORM_XCB_KHR)
+    if (str == "xcb") return WsiPlatform::xcb;
+#endif
+#if defined(VK_USE_PLATFORM_XLIB_KHR)
+    if (str == "xlib") return WsiPlatform::xlib;
+#endif
+#if defined(VK_USE_PLATFORM_WAYLAND_KHR)
+    if (str == "wayland") return WsiPlatform::wayland;
+#endif
+#if defined(VK_USE_PLATFORM_DIRECTFB_EXT)
+    if (str == "directfb") return WsiPlatform::directfb;
+#endif
+#if defined(VK_USE_PLATFORM_DISPLAY_KHR)
+    if (str == "display") return WsiPlatform::display;
+#endif
+    return WsiPlatform::invalid;
+};
+
+const char *wsi_to_string(WsiPlatform wsi_platform) {
+    switch (wsi_platform) {
+        case (WsiPlatform::auto_):
+            return "auto";
+#if defined(VK_USE_PLATFORM_WIN32_KHR)
+        case (WsiPlatform::win32):
+            return "win32";
+#endif
+#if defined(VK_USE_PLATFORM_METAL_EXT)
+        case (WsiPlatform::metal):
+            return "metal";
+#endif
+#if defined(VK_USE_PLATFORM_ANDROID_KHR)
+        case (WsiPlatform::android):
+            return "android";
+#endif
+#if defined(VK_USE_PLATFORM_SCREEN_QNX)
+        case (WsiPlatform::qnx):
+            return "qnx";
+#endif
+#if defined(VK_USE_PLATFORM_XCB_KHR)
+        case (WsiPlatform::xcb):
+            return "xcb";
+#endif
+#if defined(VK_USE_PLATFORM_XLIB_KHR)
+        case (WsiPlatform::xlib):
+            return "xlib";
+#endif
+#if defined(VK_USE_PLATFORM_WAYLAND_KHR)
+        case (WsiPlatform::wayland):
+            return "wayland";
+#endif
+#if defined(VK_USE_PLATFORM_DIRECTFB_EXT)
+        case (WsiPlatform::directfb):
+            return "directfb";
+#endif
+#if defined(VK_USE_PLATFORM_DISPLAY_KHR)
+        case (WsiPlatform::display):
+            return "display";
+#endif
+        default:
+            return "unknown";
+    }
+};
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 
 struct SwapchainImageResources {
     vk::Image image;
@@ -339,6 +429,7 @@ struct Demo {
     void init(int argc, char **argv);
     void check_and_set_wsi_platform();
     void init_vk();
+    void select_physical_device();
     void init_vk_swapchain();
     void prepare();
     void prepare_buffers();
@@ -367,10 +458,10 @@ struct Demo {
     bool memory_type_from_properties(uint32_t typeBits, vk::MemoryPropertyFlags requirements_mask, uint32_t &typeIndex);
     vk::SurfaceFormatKHR pick_surface_format(const std::vector<vk::SurfaceFormatKHR> &surface_formats);
 
-    static VKAPI_ATTR VkBool32 VKAPI_CALL debug_messenger_callback(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
-                                                                   VkDebugUtilsMessageTypeFlagsEXT messageType,
-                                                                   const VkDebugUtilsMessengerCallbackDataEXT *pCallbackData,
-                                                                   void *pUserData);
+    static VKAPI_ATTR vk::Bool32 VKAPI_CALL debug_messenger_callback(vk::DebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
+                                                                     vk::DebugUtilsMessageTypeFlagsEXT messageType,
+                                                                     const vk::DebugUtilsMessengerCallbackDataEXT *pCallbackData,
+                                                                     void *pUserData);
 
 #if defined(VK_USE_PLATFORM_WIN32_KHR)
     void run();
@@ -463,6 +554,7 @@ struct Demo {
     screen_window_t screen_window = nullptr;
     screen_event_t screen_event = nullptr;
 #endif
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
 #if defined(VK_USE_PLATFORM_FUCHSIA)
     fuchsia_ui_views::ViewCreationToken view_creation_token;
     async::Loop loop{&kAsyncLoopConfigNeverAttachToThread};
@@ -471,6 +563,8 @@ struct Demo {
     std::unique_ptr<FlatlandViewProviderService> view_provider_service;
     std::unique_ptr<FlatlandView> flatland_view;
 #endif
+=======
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
     WsiPlatform wsi_platform = WsiPlatform::auto_;
     vk::SurfaceKHR surface;
     bool prepared = false;
@@ -1118,6 +1212,7 @@ void Demo::init(int argc, char **argv) {
             force_errors = true;
             continue;
         }
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
         if (strcmp(argv[i], "--protected_output") == 0) {
             protected_output = true;
             continue;
@@ -1187,6 +1282,62 @@ void Demo::init(int argc, char **argv) {
         wsi_platforms.append("fuchsia_display");
         if (!wsi_platforms.empty()) wsi_platforms.append("|");
         wsi_platforms.append("fuchsia_scenic");
+=======
+        if ((strcmp(argv[i], "--wsi") == 0) && (i < argc - 1)) {
+            std::string selection_input = argv[i + 1];
+            for (char &c : selection_input) {
+                c = std::tolower(c);
+            }
+            WsiPlatform selection = wsi_from_string(selection_input);
+            if (selection == WsiPlatform::invalid) {
+                printf(
+                    "The --wsi parameter %s is not a supported WSI platform. The list of available platforms is available from "
+                    "--help\n",
+                    (const char *)&(argv[i + 1][0]));
+                fflush(stdout);
+                exit(1);
+            }
+            wsi_platform = selection;
+            i++;
+            continue;
+        }
+
+        std::string wsi_platforms;
+#if defined(VK_USE_PLATFORM_XCB_KHR)
+        wsi_platforms.append("xcb");
+#endif
+#if defined(VK_USE_PLATFORM_XLIB_KHR)
+        if (!wsi_platforms.empty()) wsi_platforms.append("|");
+        wsi_platforms.append("xlib");
+#endif
+#if defined(VK_USE_PLATFORM_WAYLAND_KHR)
+        if (!wsi_platforms.empty()) wsi_platforms.append("|");
+        wsi_platforms.append("wayland");
+#endif
+#if defined(VK_USE_PLATFORM_DIRECTFB_EXT)
+        if (!wsi_platforms.empty()) wsi_platforms.append("|");
+        wsi_platforms.append("directfb");
+#endif
+#if defined(VK_USE_PLATFORM_DISPLAY_KHR)
+        if (!wsi_platforms.empty()) wsi_platforms.append("|");
+        wsi_platforms.append("display");
+#endif
+#if defined(VK_USE_PLATFORM_METAL_EXT)
+        if (!wsi_platforms.empty()) wsi_platforms.append("|");
+        wsi_platforms.append("metal");
+#endif
+#if defined(VK_USE_PLATFORM_WIN32_KHR)
+        if (!wsi_platforms.empty()) wsi_platforms.append("|");
+        wsi_platforms.append("win32");
+#endif
+#if defined(VK_USE_PLATFORM_ANDROID_KHR)
+        if (!wsi_platforms.empty()) wsi_platforms.append("|");
+        wsi_platforms.append("android");
+#endif
+#if defined(VK_USE_PLATFORM_SCREEN_QNX)
+        if (!wsi_platforms.empty()) wsi_platforms.append("|");
+        wsi_platforms.append("qnx");
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 #endif
         std::stringstream usage;
         usage << "Usage:\n  " << APP_SHORT_NAME << "\t[--use_staging] [--validate]\n"
@@ -1399,11 +1550,14 @@ void Demo::check_and_set_wsi_platform() {
             return;
         }
     }
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
 #endif
 #if defined(VK_USE_PLATFORM_FUCHSIA)
     if (wsi_platform == WsiPlatform::auto_) {
         ERR_EXIT("auto WSI platform is not supported", "check_and_set_wsi_platform error");
     }
+=======
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 #endif
 }
 #if defined(VK_USE_PLATFORM_DISPLAY_KHR)
@@ -1431,10 +1585,10 @@ int find_display_gpu(int gpu_number, const std::vector<vk::PhysicalDevice> &phys
         return -1;
 }
 #endif
-VKAPI_ATTR VkBool32 VKAPI_CALL Demo::debug_messenger_callback(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
-                                                              VkDebugUtilsMessageTypeFlagsEXT messageType,
-                                                              const VkDebugUtilsMessengerCallbackDataEXT *pCallbackData,
-                                                              void *pUserData) {
+VKAPI_ATTR vk::Bool32 VKAPI_CALL Demo::debug_messenger_callback(vk::DebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
+                                                                vk::DebugUtilsMessageTypeFlagsEXT messageType,
+                                                                const vk::DebugUtilsMessengerCallbackDataEXT *pCallbackData,
+                                                                void *pUserData) {
     std::ostringstream message;
     Demo &demo = *static_cast<Demo *>(pUserData);
 
@@ -1463,9 +1617,15 @@ VKAPI_ATTR VkBool32 VKAPI_CALL Demo::debug_messenger_callback(VkDebugUtilsMessag
                     << vk::to_string(vk::ObjectType(pCallbackData->pObjects[object].objectType)) << ", Handle ";
 
             // Print handle correctly if it is a dispatchable handle - aka a pointer
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
             VkObjectType t = pCallbackData->pObjects[object].objectType;
             if (t == VK_OBJECT_TYPE_INSTANCE || t == VK_OBJECT_TYPE_PHYSICAL_DEVICE || t == VK_OBJECT_TYPE_DEVICE ||
                 t == VK_OBJECT_TYPE_COMMAND_BUFFER || t == VK_OBJECT_TYPE_QUEUE) {
+=======
+            vk::ObjectType t = pCallbackData->pObjects[object].objectType;
+            if (t == vk::ObjectType::eInstance || t == vk::ObjectType::ePhysicalDevice || t == vk::ObjectType::eDevice ||
+                t == vk::ObjectType::eCommandBuffer || t == vk::ObjectType::eQueue) {
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
                 message << reinterpret_cast<void *>(static_cast<uintptr_t>(pCallbackData->pObjects[object].objectHandle));
             } else {
                 message << pCallbackData->pObjects[object].objectHandle;
@@ -1736,6 +1896,7 @@ void Demo::init_vk() {
                      "vkCreateInstance Failure");
         }
 #endif
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
 #if defined(VK_USE_PLATFORM_FUCHSIA)
         if (wsi_platform == WsiPlatform::fuchsia_display || wsi_platform == WsiPlatform::fuchsia_scenic) {
             ERR_EXIT("vkEnumerateInstanceExtensionProperties failed to find the " VK_FUCHSIA_IMAGEPIPE_SURFACE_EXTENSION_NAME
@@ -1746,6 +1907,8 @@ void Demo::init_vk() {
                     "vkCreateInstance Failure");
         }
 #endif
+=======
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
         ERR_EXIT(
             "vkEnumerateInstanceExtensionProperties failed to find any supported WSI surface extension.\n\n"
             "Do you have a compatible Vulkan installable client driver (ICD) installed?\n"
@@ -1810,7 +1973,9 @@ void Demo::init_vk() {
         VERIFY(create_debug_messenger_return.result == vk::Result::eSuccess);
         debug_messenger = create_debug_messenger_return.value;
     }
+}
 
+void Demo::select_physical_device() {
     auto physical_device_return = inst.enumeratePhysicalDevices();
     VERIFY(physical_device_return.result == vk::Result::eSuccess);
     auto physical_devices = physical_device_return.value;
@@ -1844,6 +2009,7 @@ void Demo::init_vk() {
     } else {
         /* Try to auto select most suitable device */
         if (gpu_number == -1) {
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
             constexpr uint32_t device_type_count = static_cast<uint32_t>(vk::PhysicalDeviceType::eCpu) + 1;
             std::array<uint32_t, device_type_count> count_device_type{};
 
@@ -1870,6 +2036,35 @@ void Demo::init_vk() {
                 if (physicalDeviceProperties.deviceType == search_for_device_type) {
                     gpu_number = i;
                     break;
+=======
+            int prev_priority = 0;
+            for (uint32_t i = 0; i < physical_devices.size(); i++) {
+                const auto physicalDeviceProperties = physical_devices[i].getProperties();
+                assert(physicalDeviceProperties.deviceType <= vk::PhysicalDeviceType::eCpu);
+
+                auto support_result = physical_devices[i].getSurfaceSupportKHR(0, surface);
+                if (support_result.result != vk::Result::eSuccess ||
+                        support_result.value != vk::True) {
+                    continue;
+                }
+
+                std::map<vk::PhysicalDeviceType, int> device_type_priorities = {
+                    {vk::PhysicalDeviceType::eDiscreteGpu, 5},
+                    {vk::PhysicalDeviceType::eIntegratedGpu, 4},
+                    {vk::PhysicalDeviceType::eVirtualGpu, 3},
+                    {vk::PhysicalDeviceType::eCpu, 2},
+                    {vk::PhysicalDeviceType::eOther, 1},
+                };
+                int priority = -1;
+                if (device_type_priorities.find(physicalDeviceProperties.deviceType) !=
+                        device_type_priorities.end()) {
+                    priority = device_type_priorities[physicalDeviceProperties.deviceType];
+                }
+
+                if (priority > prev_priority) {
+                    gpu_number = i;
+                    prev_priority = priority;
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
                 }
             }
         }
@@ -2006,7 +2201,6 @@ void Demo::create_surface() {
 }
 
 void Demo::init_vk_swapchain() {
-    create_surface();
     // Iterate over each queue to learn whether it supports presenting:
     std::vector<vk::Bool32> supportsPresent;
     for (uint32_t i = 0; i < static_cast<uint32_t>(queue_props.size()); i++) {
@@ -4006,6 +4200,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR pCmdLine,
     demo.connection = hInstance;
     demo.name = "Vulkan Cube";
     demo.create_window();
+    demo.create_surface();
+    demo.select_physical_device();
     demo.init_vk_swapchain();
 
     demo.prepare();
@@ -4040,7 +4236,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR pCmdLine,
     return static_cast<int>(msg.wParam);
 }
 
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
 #elif defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__QNX__) || defined(__Fuchsia__)
+=======
+#elif defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__QNX__) || defined(__GNU__)
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 
 int main(int argc, char **argv) {
     Demo demo;
@@ -4085,6 +4285,7 @@ int main(int argc, char **argv) {
             // nothing to do here
             break;
 #endif
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
 #if defined(VK_USE_PLATFORM_FUCHSIA)
         case (WsiPlatform::fuchsia_display):
             // nothing to do here
@@ -4094,6 +4295,13 @@ int main(int argc, char **argv) {
             break;
 #endif
     }
+=======
+    }
+
+    demo.create_surface();
+
+    demo.select_physical_device();
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 
     demo.init_vk_swapchain();
 
@@ -4137,12 +4345,15 @@ int main(int argc, char **argv) {
             demo.run();
             break;
 #endif
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
 #if defined(VK_USE_PLATFORM_FUCHSIA)
         case (WsiPlatform::fuchsia_display):
         case (WsiPlatform::fuchsia_scenic):
             demo.run();
             break;
 #endif
+=======
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
     }
 
     demo.cleanup();
@@ -4156,6 +4367,8 @@ int main(int argc, char **argv) {
 static void demo_main(Demo &demo, void *caMetalLayer, int argc, const char *argv[]) {
     demo.init(argc, (char **)argv);
     demo.caMetalLayer = caMetalLayer;
+    demo.create_surface();
+    demo.select_physical_device();
     demo.init_vk_swapchain();
     demo.prepare();
     demo.spin_angle = 0.4f;

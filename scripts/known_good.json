@@ -7,7 +7,7 @@
             "sub_dir": "Vulkan-Headers",
             "build_dir": "Vulkan-Headers/build",
             "install_dir": "Vulkan-Headers/build/install",
-            "commit": "v1.3.268"
+            "commit": "v1.4.304"
         },
         {
             "name": "MoltenVK",
@@ -15,9 +15,9 @@
             "sub_dir": "MoltenVK",
             "build_dir": "MoltenVK",
             "install_dir": "MoltenVK",
-            "commit": "v1.2.5",
+            "commit": "v1.2.11",
             "custom_build": [
-                "./fetchDependencies --macos --no-parallel-build",
+                "./fetchDependencies --macos",
                 "xcodebuild -project MoltenVKPackaging.xcodeproj GCC_PREPROCESSOR_DEFINITIONS='$GCC_PREPROCESSOR_DEFINITIONS MVK_CONFIG_LOG_LEVEL=1' -scheme \"MoltenVK Package (macOS only)\" build"
             ],
             "build_step": "custom",
@@ -35,7 +35,11 @@
             "cmake_options": [
                 "-DVOLK_INSTALL=ON"
             ],
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
             "commit": "vulkan-sdk-1.3.268",
+=======
+            "commit": "vulkan-sdk-1.4.304",
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
             "deps": [
                 {
                     "var_name": "VULKAN_HEADERS_INSTALL_DIR",
@@ -54,6 +58,11 @@
                 "-Dgtest_force_shared_crt=ON",
                 "-DBUILD_SHARED_LIBS=OFF"
             ],
+            "build_platforms": [
+                "windows",
+                "linux",
+                "darwin"
+            ],
             "commit": "v1.14.0",
             "optional": [
                 "tests"
@@ -69,6 +78,7 @@
             "cmake_options": [
                 "-DLOADER_USE_UNSAFE_FILE_SEARCH=ON"
             ],
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
             "commit": "v1.3.270",
             "build_platforms": [
                 "windows",
@@ -83,6 +93,19 @@
             ],
             "optional": [
                 "tests"
+=======
+            "commit": "v1.4.304",
+            "build_platforms": [
+                "windows",
+                "linux",
+                "darwin"
+            ],
+            "deps": [
+                {
+                    "var_name": "VULKAN_HEADERS_INSTALL_DIR",
+                    "repo_name": "Vulkan-Headers"
+                }
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
             ]
         }
     ],
