@@ -39,37 +39,36 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 option(BUILD_CUBE "Build cube" ON)
 option(BUILD_VULKANINFO "Build vulkaninfo" ON)
 option(BUILD_ICD "Build icd" ON)
+option(BUILD_TESTS "Build the tests")
+option(BUILD_WERROR "Treat compiler warnings as errors")
+# NOTE: Our custom code generation target isn't desirable for system package managers or add_subdirectory users.
+# So this target needs to be off by default to avoid obtuse build errors or patches.
+option(TOOLS_CODEGEN "Enable helper codegen target")
+
 option(ENABLE_ADDRESS_SANITIZER "Use address sanitization")
-
-if(WIN32)
-    # Optional: Allow specify the exact version used in the vulkaninfo executable
-    # Format is major.minor.patch.build
-    set(VULKANINFO_BUILD_DLL_VERSIONINFO "" CACHE STRING "Set the version to be used in the vulkaninfo.rc file. Default value is 1.0.1111.2222")
+if (ENABLE_ADDRESS_SANITIZER)
+    add_compile_options(-fsanitize=address)
+    if (NOT MSVC)
+        add_link_options(-fsanitize=address)
+    endif()
 endif()
 
-# Enable IDE GUI folders
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
-# "Helper" targets that don't have interesting source code should set their FOLDER property to this
-set(TOOLS_HELPER_FOLDER "Helper Targets")
 
-if(APPLE)
-    set(MOLTENVK_REPO_ROOT "MOLTENVK-NOTFOUND" CACHE PATH "Absolute path to a MoltenVK repo directory")
-    if(NOT MOLTENVK_REPO_ROOT AND NOT DEFINED ENV{MOLTENVK_REPO_ROOT})
-        message(FATAL_ERROR "Must define location of MoltenVK repo -- see BUILD.md")
-    endif()
-
-    if(NOT MOLTENVK_REPO_ROOT)
-        set(MOLTENVK_REPO_ROOT $ENV{MOLTENVK_REPO_ROOT})
-    endif()
-    message(STATUS "Using MoltenVK repo location at ${MOLTENVK_REPO_ROOT}")
+find_package(VulkanHeaders QUIET REQUIRED CONFIG)
+find_package(volk QUIET REQUIRED CONFIG)
+if ((APPLE OR BUILD_TESTS) AND NOT ANDROID)
+    find_package(VulkanLoader QUIET REQUIRED CONFIG)
 endif()
 
+<<<<<<< HEAD   (7dcc83 cube: Use volk to load functions)
 find_package(VulkanHeaders QUIET CONFIG)
 find_package(volk QUIET CONFIG)
 
+=======
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 include(GNUInstallDirs)
 
-option(BUILD_WERROR "Treat compiler warnings as errors")
 if (BUILD_WERROR)
     add_compile_options("$<IF:$<CXX_COMPILER_ID:MSVC>,/WX,-Werror>")
 endif()
@@ -80,8 +79,6 @@ if (${CMAKE_CXX_COMPILER_ID} MATCHES "(GNU|Clang)")
         -Wextra
         -Wno-unused-parameter
         -Wno-missing-field-initializers
-        -fno-strict-aliasing
-        -fno-builtin-memcmp
     )
 
     if (${CMAKE_CXX_COMPILER_ID} MATCHES "GNU")
@@ -111,9 +108,7 @@ elseif(MSVC)
     add_compile_options("/w34245")
 endif()
 
-# NOTE: Our custom code generation target isn't desirable for system package managers or add_subdirectory users.
-# So this target needs to be off by default to avoid obtuse build errors or patches.
-option(TOOLS_CODEGEN "Enable helper codegen target")
+
 if (TOOLS_CODEGEN)
     find_package(Python3 REQUIRED QUIET)
     add_custom_target(tools_codegen
@@ -147,10 +142,6 @@ if (GIT_FOUND AND EXISTS "${CMAKE_CURRENT_LIST_DIR}/.git/HEAD")
     endif()
 endif()
 
-if(APPLE)
-    include(mac_common.cmake)
-endif()
-
 if(BUILD_CUBE)
     add_subdirectory(cube)
 endif()
@@ -163,9 +154,7 @@ if(BUILD_ICD)
     add_subdirectory(icd)
 endif()
 
-add_subdirectory(windows-runtime-installer)
 
-option(BUILD_TESTS "Build the tests")
 if(BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)

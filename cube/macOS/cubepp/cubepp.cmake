@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (7dcc83 cube: Use volk to load functions)
 # ~~~
 # Copyright (c) 2018 Valve Corporation
 # Copyright (c) 2018 LunarG, Inc.
@@ -84,3 +85,5 @@ else()
                        COMMAND ${CMAKE_COMMAND} -E copy "${MOLTENVK_DIR}/MoltenVK/dylib/macOS/libMoltenVK.dylib"
                                ${CMAKE_CURRENT_BINARY_DIR}/vkcubepp.app/Contents/Frameworks/libMoltenVK.dylib)
 endif()
+=======
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
