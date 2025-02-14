@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14fb0938_13cb6d50",
+        "filename": "cube/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-14T01:18:57Z",
+      "side": 1,
+      "message": "needs merge conflict resolution?",
+      "revId": "db202a35195444a191ddc828e618928a3de5d0f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d29f3a_d614aaae",
+        "filename": "cube/macOS/cube/cube.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-14T01:18:57Z",
+      "side": 1,
+      "message": "merge conflicts",
+      "revId": "db202a35195444a191ddc828e618928a3de5d0f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c085335b_3c6cfeb5",
+        "filename": "cube/macOS/cubepp/cubepp.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-14T01:18:57Z",
+      "side": 1,
+      "message": "merge conflicts",
+      "revId": "db202a35195444a191ddc828e618928a3de5d0f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c191f29b_35a306a6",
+        "filename": "scripts/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-14T01:18:57Z",
+      "side": 1,
+      "message": "merge conflicts",
+      "revId": "db202a35195444a191ddc828e618928a3de5d0f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c0995c_db175d38",
+        "filename": "scripts/known_good.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-14T01:18:57Z",
+      "side": 1,
+      "message": "merge conflicts",
+      "revId": "db202a35195444a191ddc828e618928a3de5d0f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
