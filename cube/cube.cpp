@@ -30,6 +30,7 @@
 #include <sstream>
 #include <iostream>
 #include <memory>
+#include <map>
 
 #if defined(VK_USE_PLATFORM_XLIB_KHR)
 #include "xlib_loader.h"
@@ -53,7 +54,7 @@
 
 #define VULKAN_HPP_DISPATCH_LOADER_DYNAMIC 1
 #define VULKAN_HPP_NO_EXCEPTIONS
-#define VULKAN_HPP_TYPESAFE_CONVERSION
+#define VULKAN_HPP_TYPESAFE_CONVERSION 1
 
 // Volk requires VK_NO_PROTOTYPES before including vulkan.hpp
 #define VK_NO_PROTOTYPES
@@ -267,10 +268,6 @@ const char *wsi_to_string(WsiPlatform wsi_platform) {
         case (WsiPlatform::auto_):
             return "auto";
 #if defined(VK_USE_PLATFORM_WIN32_KHR)
-        case (WsiPlatform::win32):
-            return "win32";
-#endif
-#if defined(VK_USE_PLATFORM_METAL_EXT)
         case (WsiPlatform::metal):
             return "metal";
 #endif
@@ -339,6 +336,7 @@ struct Demo {
     void init(int argc, char **argv);
     void check_and_set_wsi_platform();
     void init_vk();
+    void select_physical_device();
     void init_vk_swapchain();
     void prepare();
     void prepare_buffers();
@@ -367,10 +365,10 @@ struct Demo {
     bool memory_type_from_properties(uint32_t typeBits, vk::MemoryPropertyFlags requirements_mask, uint32_t &typeIndex);
     vk::SurfaceFormatKHR pick_surface_format(const std::vector<vk::SurfaceFormatKHR> &surface_formats);
 
-    static VKAPI_ATTR VkBool32 VKAPI_CALL debug_messenger_callback(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
-                                                                   VkDebugUtilsMessageTypeFlagsEXT messageType,
-                                                                   const VkDebugUtilsMessengerCallbackDataEXT *pCallbackData,
-                                                                   void *pUserData);
+    static VKAPI_ATTR vk::Bool32 VKAPI_CALL debug_messenger_callback(vk::DebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
+                                                                     vk::DebugUtilsMessageTypeFlagsEXT messageType,
+                                                                     const vk::DebugUtilsMessengerCallbackDataEXT *pCallbackData,
+                                                                     void *pUserData);
 
 #if defined(VK_USE_PLATFORM_WIN32_KHR)
     void run();
@@ -1431,10 +1429,10 @@ int find_display_gpu(int gpu_number, const std::vector<vk::PhysicalDevice> &phys
         return -1;
 }
 #endif
-VKAPI_ATTR VkBool32 VKAPI_CALL Demo::debug_messenger_callback(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
-                                                              VkDebugUtilsMessageTypeFlagsEXT messageType,
-                                                              const VkDebugUtilsMessengerCallbackDataEXT *pCallbackData,
-                                                              void *pUserData) {
+VKAPI_ATTR vk::Bool32 VKAPI_CALL Demo::debug_messenger_callback(vk::DebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
+                                                                vk::DebugUtilsMessageTypeFlagsEXT messageType,
+                                                                const vk::DebugUtilsMessengerCallbackDataEXT *pCallbackData,
+                                                                void *pUserData) {
     std::ostringstream message;
     Demo &demo = *static_cast<Demo *>(pUserData);
 
@@ -1463,9 +1461,9 @@ VKAPI_ATTR VkBool32 VKAPI_CALL Demo::debug_messenger_callback(VkDebugUtilsMessag
                     << vk::to_string(vk::ObjectType(pCallbackData->pObjects[object].objectType)) << ", Handle ";
 
             // Print handle correctly if it is a dispatchable handle - aka a pointer
-            VkObjectType t = pCallbackData->pObjects[object].objectType;
-            if (t == VK_OBJECT_TYPE_INSTANCE || t == VK_OBJECT_TYPE_PHYSICAL_DEVICE || t == VK_OBJECT_TYPE_DEVICE ||
-                t == VK_OBJECT_TYPE_COMMAND_BUFFER || t == VK_OBJECT_TYPE_QUEUE) {
+            vk::ObjectType t = pCallbackData->pObjects[object].objectType;
+            if (t == vk::ObjectType::eInstance || t == vk::ObjectType::ePhysicalDevice || t == vk::ObjectType::eDevice ||
+                t == vk::ObjectType::eCommandBuffer || t == vk::ObjectType::eQueue) {
                 message << reinterpret_cast<void *>(static_cast<uintptr_t>(pCallbackData->pObjects[object].objectHandle));
             } else {
                 message << pCallbackData->pObjects[object].objectHandle;
@@ -1810,7 +1808,9 @@ void Demo::init_vk() {
         VERIFY(create_debug_messenger_return.result == vk::Result::eSuccess);
         debug_messenger = create_debug_messenger_return.value;
     }
+}
 
+void Demo::select_physical_device() {
     auto physical_device_return = inst.enumeratePhysicalDevices();
     VERIFY(physical_device_return.result == vk::Result::eSuccess);
     auto physical_devices = physical_device_return.value;
@@ -1844,32 +1844,33 @@ void Demo::init_vk() {
     } else {
         /* Try to auto select most suitable device */
         if (gpu_number == -1) {
-            constexpr uint32_t device_type_count = static_cast<uint32_t>(vk::PhysicalDeviceType::eCpu) + 1;
-            std::array<uint32_t, device_type_count> count_device_type{};
-
+            int prev_priority = 0;
             for (uint32_t i = 0; i < physical_devices.size(); i++) {
                 const auto physicalDeviceProperties = physical_devices[i].getProperties();
                 assert(physicalDeviceProperties.deviceType <= vk::PhysicalDeviceType::eCpu);
-                count_device_type[static_cast<int>(physicalDeviceProperties.deviceType)]++;
-            }
 
-            std::array<vk::PhysicalDeviceType, device_type_count> const device_type_preference = {
-                vk::PhysicalDeviceType::eDiscreteGpu, vk::PhysicalDeviceType::eIntegratedGpu, vk::PhysicalDeviceType::eVirtualGpu,
-                vk::PhysicalDeviceType::eCpu, vk::PhysicalDeviceType::eOther};
-
-            vk::PhysicalDeviceType search_for_device_type = vk::PhysicalDeviceType::eDiscreteGpu;
-            for (uint32_t i = 0; i < sizeof(device_type_preference) / sizeof(vk::PhysicalDeviceType); i++) {
-                if (count_device_type[static_cast<int>(device_type_preference[i])]) {
-                    search_for_device_type = device_type_preference[i];
-                    break;
+                auto support_result = physical_devices[i].getSurfaceSupportKHR(0, surface);
+                if (support_result.result != vk::Result::eSuccess ||
+                        support_result.value != vk::True) {
+                    continue;
                 }
-            }
 
-            for (uint32_t i = 0; i < physical_devices.size(); i++) {
-                const auto physicalDeviceProperties = physical_devices[i].getProperties();
-                if (physicalDeviceProperties.deviceType == search_for_device_type) {
+                std::map<vk::PhysicalDeviceType, int> device_type_priorities = {
+                    {vk::PhysicalDeviceType::eDiscreteGpu, 5},
+                    {vk::PhysicalDeviceType::eIntegratedGpu, 4},
+                    {vk::PhysicalDeviceType::eVirtualGpu, 3},
+                    {vk::PhysicalDeviceType::eCpu, 2},
+                    {vk::PhysicalDeviceType::eOther, 1},
+                };
+                int priority = -1;
+                if (device_type_priorities.find(physicalDeviceProperties.deviceType) !=
+                        device_type_priorities.end()) {
+                    priority = device_type_priorities[physicalDeviceProperties.deviceType];
+                }
+
+                if (priority > prev_priority) {
                     gpu_number = i;
-                    break;
+                    prev_priority = priority;
                 }
             }
         }
@@ -1884,6 +1885,14 @@ void Demo::init_vk() {
 
     /* Look for device extensions */
     vk::Bool32 swapchainExtFound = VK_FALSE;
+
+    // TODO(https://fxbug.dev/378964821): Remove the redundancy here.
+#if VK_USE_PLATFORM_FUCHSIA
+    std::string kLayerName = get_fuchsia_image_pipe_layer();
+    vk::Optional<const std::string> kLayer(kLayerName);
+#else
+    vk::Optional<const std::string> kLayer{nullptr};
+#endif
 
     auto device_extension_return = gpu.enumerateDeviceExtensionProperties(kLayer);
     VERIFY(device_extension_return.result == vk::Result::eSuccess);
@@ -2006,7 +2015,6 @@ void Demo::create_surface() {
 }
 
 void Demo::init_vk_swapchain() {
-    create_surface();
     // Iterate over each queue to learn whether it supports presenting:
     std::vector<vk::Bool32> supportsPresent;
     for (uint32_t i = 0; i < static_cast<uint32_t>(queue_props.size()); i++) {
@@ -4006,6 +4014,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR pCmdLine,
     demo.connection = hInstance;
     demo.name = "Vulkan Cube";
     demo.create_window();
+    demo.create_surface();
+    demo.select_physical_device();
     demo.init_vk_swapchain();
 
     demo.prepare();
@@ -4040,7 +4050,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR pCmdLine,
     return static_cast<int>(msg.wParam);
 }
 
-#elif defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__QNX__) || defined(__Fuchsia__)
+#elif defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__QNX__) || defined(__Fuchsia__) || defined(__GNU__)
 
 int main(int argc, char **argv) {
     Demo demo;
@@ -4094,6 +4104,10 @@ int main(int argc, char **argv) {
             break;
 #endif
     }
+
+    demo.create_surface();
+
+    demo.select_physical_device();
 
     demo.init_vk_swapchain();
 
@@ -4156,6 +4170,8 @@ int main(int argc, char **argv) {
 static void demo_main(Demo &demo, void *caMetalLayer, int argc, const char *argv[]) {
     demo.init(argc, (char **)argv);
     demo.caMetalLayer = caMetalLayer;
+    demo.create_surface();
+    demo.select_physical_device();
     demo.init_vk_swapchain();
     demo.prepare();
     demo.spin_angle = 0.4f;
