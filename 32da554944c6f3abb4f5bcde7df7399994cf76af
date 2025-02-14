@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e2c677_92853c75",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3629,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-14T01:40:40Z",
+      "side": 1,
+      "message": "The original commit (https://github.com/KhronosGroup/Vulkan-Tools/commit/5093613de741e02f0fc0efae6796bf87e0615ee8) contains this change so I kept this to reduce further merge conflicts.",
+      "parentUuid": "2b4c6509_c44dd5c3",
+      "revId": "32da554944c6f3abb4f5bcde7df7399994cf76af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb5619a4_cd1dd060",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-14T01:17:02Z",
       "side": 1,
       "message": "intentional?",
+      "revId": "32da554944c6f3abb4f5bcde7df7399994cf76af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f34a20a_59f2097e",
+        "filename": "cube/cube.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-14T01:40:40Z",
+      "side": 1,
+      "message": "The original commit (https://github.com/KhronosGroup/Vulkan-Tools/commit/5093613de741e02f0fc0efae6796bf87e0615ee8) contains this change so I kept this to reduce further merge conflicts.",
+      "parentUuid": "eb5619a4_cd1dd060",
       "revId": "32da554944c6f3abb4f5bcde7df7399994cf76af",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
