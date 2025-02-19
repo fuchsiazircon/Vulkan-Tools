@@ -217,11 +217,20 @@ if(WIN32)
     add_compile_definitions(_USE_MATH_DEFINES)
 endif()
 
+
+# On Ubuntu 20.04, it was found that the validation layers fail to launch in vkcube & vkcubepp due to
+# a missing dependency on libpthread. While newer Ubuntu versions use a glibc version where libpthread
+# is integrated into libc, older ubuntu's do not so we need to link threads directly in order for
+# validation layers to be loadable.
+if (CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
+    find_package(Threads REQUIRED)
+endif()
+
 # ----------------------------------------------------------------------------
 # vkcube
 
 if(APPLE)
-    include(macOS/cube/cube.cmake)
+    add_subdirectory(macOS/cube)
 elseif (ANDROID)
     add_library(vkcube MODULE)
 
@@ -229,8 +238,12 @@ elseif (ANDROID)
 
     add_subdirectory(android)
 
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
     target_link_libraries(vkcube PRIVATE Vulkan::Headers volk::volk_headers)
 elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD")
+=======
+elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
     add_executable(vkcube)
     target_sources(vkcube PRIVATE
         cube.c
@@ -260,7 +273,11 @@ elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD")
     if (NEED_RT)
         target_link_libraries(vkcube  rt)
     endif()
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
     target_link_libraries(vkcube PRIVATE Vulkan::Headers volk::volk_headers)
+=======
+elseif(WIN32)
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
     add_executable(vkcube WIN32)
     target_sources(vkcube PRIVATE
         cube.c
@@ -269,18 +286,26 @@ elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD")
         cube.vert.inc
         cube.frag.inc
     )
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
     target_link_libraries(vkcube PRIVATE Vulkan::Headers volk::volk_headers)
+=======
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 else()
     message(FATAL_ERROR "Unsupported Platform!")
 endif()
 
 target_compile_definitions(vkcube PRIVATE ${ENABLED_CUBE_PLATFORMS})
 target_include_directories(vkcube PRIVATE .)
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
 target_compile_definitions(vkcube PRIVATE VK_NO_PROTOTYPES)
+=======
+target_link_libraries(vkcube  Vulkan::Headers volk::volk_headers)
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 
 if (ANDROID)
     install(TARGETS vkcube DESTINATION ${CMAKE_INSTALL_LIBDIR})
 elseif(APPLE)
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
     # Keep RPATH so fixup_bundle can use it to find libraries
     set_target_properties(vkcube PROPERTIES INSTALL_RPATH_USE_LINK_PATH TRUE)
     install(TARGETS vkcube BUNDLE DESTINATION "cube")
@@ -289,6 +314,17 @@ elseif(APPLE)
         include(BundleUtilities)
         fixup_bundle(\${CMAKE_INSTALL_PREFIX}/cube/vkcube.app \"\" \"\")
         ")
+=======
+    install(
+        TARGETS vkcube
+        # Install runtime dependencies like the Vulkan::Loader so the app is self-contained
+        RUNTIME_DEPENDENCIES DESTINATION "cube/vkcube.app/Contents/Frameworks/"
+        BUNDLE DESTINATION "cube"
+    )
+    set_target_properties(vkcube PROPERTIES
+        INSTALL_RPATH @executable_path/../Frameworks
+    )
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 else()
     install(TARGETS vkcube)
 endif()
@@ -311,17 +347,38 @@ endif()
 # vkcubepp
 
 if(APPLE)
-    include(macOS/cubepp/cubepp.cmake)
-elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD")
+    add_subdirectory(macOS/cubepp)
+elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
     add_executable(vkcubepp
                    cube.cpp
                    ${PROJECT_SOURCE_DIR}/cube/cube.vert
                    ${PROJECT_SOURCE_DIR}/cube/cube.frag
                    cube.vert.inc
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
                    cube.frag.inc
                    ${OPTIONAL_WAYLAND_DATA_FILES})
     target_link_libraries(vkcubepp Vulkan::Headers volk::volk_headers)
     target_compile_definitions(vkcubepp PUBLIC ${CUBE_PLATFORM})
+=======
+                   cube.frag.inc)
+    target_link_libraries(vkcubepp  Threads::Threads)
+
+    if(BUILD_WSI_XCB_SUPPORT)
+        target_sources(vkcubepp PRIVATE xcb_loader.h)
+        target_include_directories(vkcubepp PRIVATE ${xcb_INCLUDE_DIRS})
+    endif()
+    if(BUILD_WSI_XLIB_SUPPORT)
+        target_sources(vkcubepp PRIVATE xlib_loader.h)
+        target_include_directories(vkcubepp PRIVATE ${XLIB_INCLUDE_DIRS})
+    endif()
+    if(BUILD_WSI_WAYLAND_SUPPORT)
+        target_include_directories(vkcubepp PRIVATE ${WAYLAND_INCLUDE_DIRS} ${CMAKE_CURRENT_BINARY_DIR})
+        target_sources(vkcubepp PRIVATE ${WAYLAND_ADDITIONAL_SOURCES})
+    endif()
+    if(BUILD_WSI_DIRECTFB_SUPPORT)
+        target_link_libraries(vkcubepp  PkgConfig::DirectFB)
+    endif()
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 else()
     add_executable(vkcubepp
                    WIN32
@@ -330,13 +387,32 @@ else()
                    ${PROJECT_SOURCE_DIR}/cube/cube.frag
                    cube.vert.inc
                    cube.frag.inc)
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
     target_link_libraries(vkcubepp Vulkan::Headers volk::volk_headers)
+=======
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 endif()
 
 target_include_directories(vkcubepp PRIVATE .)
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
 target_compile_definitions(vkcubepp PRIVATE VK_NO_PROTOTYPES)
+=======
+target_compile_definitions(vkcubepp PRIVATE ${ENABLED_CUBE_PLATFORMS})
+target_link_libraries(vkcubepp  Vulkan::Headers volk::volk_headers)
+
+if (XCB_LINK_LIBRARIES )
+    target_compile_definitions(vkcubepp PUBLIC "XCB_LIBRARY=\"${XCB_LINK_LIBRARIES}\"")
+endif()
+if (X11_LINK_LIBRARIES)
+    target_compile_definitions(vkcubepp PUBLIC "XLIB_LIBRARY=\"${X11_LINK_LIBRARIES}\"")
+endif()
+if (WAYLAND_CLIENT_LINK_LIBRARIES)
+    target_compile_definitions(vkcubepp PUBLIC "WAYLAND_LIBRARY=\"${WAYLAND_CLIENT_LINK_LIBRARIES}\"")
+endif()
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 
 if(APPLE)
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
     # Keep RPATH so fixup_bundle can use it to find libraries
     set_target_properties(vkcubepp PROPERTIES INSTALL_RPATH_USE_LINK_PATH TRUE)
     install(TARGETS vkcubepp BUNDLE DESTINATION "cube")
@@ -345,9 +421,21 @@ if(APPLE)
         include(BundleUtilities)
         fixup_bundle(\${CMAKE_INSTALL_PREFIX}/cube/vkcubepp.app \"\" \"\")
         ")
+=======
+    install(
+        TARGETS vkcubepp
+        # Install runtime dependencies like the Vulkan::Loader so the app is self-contained
+        RUNTIME_DEPENDENCIES DESTINATION "cube/vkcubepp.app/Contents/Frameworks/"
+        BUNDLE DESTINATION "cube"
+    )
+    set_target_properties(vkcubepp PROPERTIES
+        INSTALL_RPATH @executable_path/../Frameworks
+    )
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
 else()
     install(TARGETS vkcubepp)
 endif()
+<<<<<<< HEAD   (783e42 cube: Use volk to load functions)
 
 # ----------------------------------------------------------------------------
 # vkcube-wayland
@@ -386,3 +474,5 @@ if (CMAKE_SYSTEM_NAME MATCHES "Linux|BSD")
     endif()
 endif()
 
+=======
+>>>>>>> BRANCH (4c25e7 build: Update Volk to vulkan-sdk-1.4.304)
