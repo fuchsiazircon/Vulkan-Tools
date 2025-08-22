@@ -167,7 +167,6 @@ executable("vkcube") {
     "//sdk/lib/ui/scenic/cpp",
     "//third_party/Vulkan-Headers/src:vulkan_headers",
     "//third_party/Vulkan-Loader:libvulkan",
-    "//zircon/system/ulib/syslog",
   ]
 }
 
